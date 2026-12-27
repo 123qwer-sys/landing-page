@@ -1,769 +1,1003 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  
-  <!-- Security Headers via Meta Tags -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()">
-  
-  <title>Bajaj Claims Engine &mdash; Something Big is Brewing | bajajclaims.tech</title>
-  <meta name="description" content="Next-generation autonomous AI & bot automation engine for insurance claims processing, cognitive fraud detection, and instant adjudication at bajajclaims.tech.">
-  <meta name="theme-color" content="#06080d">
-
-  <!-- Self-contained SVG Favicon with Shield & Circuit Node -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2306080d'/%3E%3Cpath d='M16 4L26 8V15C26 21 21.5 26.5 16 28C10.5 26.5 6 21 6 15V8L16 4Z' stroke='url(%23g)' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M12 16L15 19L21 13' stroke='%2300f0ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-
-  <style>
-    /* Design Tokens */
-    :root {
-      --bg-primary: #06080d;
-      --bg-surface: rgba(14, 18, 28, 0.7);
-      --bg-surface-hover: rgba(22, 28, 44, 0.85);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(0, 240, 255, 0.35);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-subtle: #64748b;
-      --cyan-neon: #00f0ff;
-      --cyan-glow: rgba(0, 240, 255, 0.45);
-      --blue-accent: #3b82f6;
-      --violet-neon: #8b5cf6;
-      --violet-glow: rgba(139, 92, 246, 0.4);
-      --emerald-neon: #10b981;
-      --danger-neon: #f43f5e;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "SF Pro Display", "SF Pro Text", Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Fira Code", Consolas, Menlo, monospace;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* Animated CSS-Only Background Mesh & Grid */
-    .viewport-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .ambient-glow {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
-      opacity: 0.35;
-      will-change: transform;
-    }
-
-    .glow-1 {
-      width: 580px;
-      height: 580px;
-      background: radial-gradient(circle, var(--cyan-neon) 0%, transparent 70%);
-      top: -150px;
-      left: 12%;
-      animation: floatOrbit1 20s infinite ease-in-out alternate;
-    }
-
-    .glow-2 {
-      width: 650px;
-      height: 650px;
-      background: radial-gradient(circle, #2563eb 0%, transparent 70%);
-      bottom: -200px;
-      right: 8%;
-      animation: floatOrbit2 24s infinite ease-in-out alternate;
-    }
-
-    .glow-3 {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, var(--violet-neon) 0%, transparent 70%);
-      top: 40%;
-      left: 55%;
-      animation: floatOrbit3 18s infinite ease-in-out alternate;
-    }
-
-    .cyber-grid {
-      position: absolute;
-      inset: 0;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 65% at 50% 50%, #000 30%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 50%, #000 30%, transparent 85%);
-    }
-
-    .scanline {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent 50%,
-        rgba(0, 0, 0, 0.25) 51%
-      );
-      background-size: 100% 4px;
-      opacity: 0.15;
-    }
-
-    @keyframes floatOrbit1 {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(80px, 60px) scale(1.15); }
-      100% { transform: translate(-50px, 90px) scale(0.95); }
-    }
-
-    @keyframes floatOrbit2 {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-90px, -70px) scale(1.2); }
-      100% { transform: translate(60px, -40px) scale(0.9); }
-    }
-
-    @keyframes floatOrbit3 {
-      0% { transform: translate(0, 0) scale(0.9); }
-      50% { transform: translate(-60px, 50px) scale(1.1); }
-      100% { transform: translate(40px, -60px) scale(1); }
-    }
-
-    /* Content Layout */
-    .app-wrapper {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2.25rem 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Header & Brand */
-    header {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding-bottom: 2rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(37, 99, 235, 0.2));
-      border: 1px solid var(--border-glow);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
-    }
-
-    .brand-icon svg {
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: var(--cyan-neon);
-      stroke-width: 2;
-    }
-
-    .brand-text-group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, #ffffff 40%, var(--cyan-neon) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.2;
-    }
-
-    .brand-domain {
-      font-family: var(--font-mono);
-      font-size: 0.725rem;
-      color: var(--cyan-neon);
-      letter-spacing: 0.06em;
-      opacity: 0.85;
-    }
-
-    .header-pills {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: #94a3b8;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--emerald-neon);
-      box-shadow: 0 0 10px var(--emerald-neon);
-      animation: pulseGreen 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
-    }
-
-    @keyframes pulseGreen {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.3); }
-    }
-
-    /* Main Section */
-    main {
-      width: 100%;
-      max-width: 780px;
-      text-align: center;
-      margin: auto 0;
-      padding: 2rem 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan-neon);
-      background: rgba(0, 240, 255, 0.06);
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      border-radius: 9999px;
-      padding: 0.4rem 1.1rem;
-      margin-bottom: 1.75rem;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.12);
-    }
-
-    .headline {
-      font-size: clamp(2.25rem, 5.5vw, 3.85rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.035em;
-      margin-bottom: 1.25rem;
-      color: #ffffff;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, #ffffff 15%, var(--cyan-neon) 65%, #3b82f6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: inline-block;
-    }
-
-    .subhead {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      font-weight: 400;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin-bottom: 2.75rem;
-      line-height: 1.65;
-    }
-
-    /* Interactive Form */
-    .form-container {
-      width: 100%;
-      max-width: 500px;
-      position: relative;
-    }
-
-    .notify-form {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 0.5rem;
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    @media (min-width: 540px) {
-      .notify-form {
-        flex-direction: row;
-        align-items: center;
-        padding: 0.45rem 0.45rem 0.45rem 1.15rem;
-      }
-    }
-
-    .notify-form:focus-within {
-      border-color: var(--border-glow);
-      box-shadow: 0 0 28px rgba(0, 240, 255, 0.18), 0 20px 40px -15px rgba(0, 0, 0, 0.8);
-    }
-
-    .input-wrapper {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .input-wrapper svg {
-      width: 18px;
-      height: 18px;
-      stroke: var(--text-subtle);
-      flex-shrink: 0;
-      transition: stroke 0.2s ease;
-    }
-
-    .notify-form:focus-within .input-wrapper svg {
-      stroke: var(--cyan-neon);
-    }
-
-    .notify-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.975rem;
-      padding: 0.75rem 0.25rem;
-    }
-
-    .notify-input::placeholder {
-      color: var(--text-subtle);
-      font-weight: 400;
-    }
-
-    .submit-button {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, var(--cyan-neon) 0%, #0284c7 100%);
-      color: #040810;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.875rem;
-      letter-spacing: 0.04em;
-      border: none;
-      border-radius: 11px;
-      padding: 0.85rem 1.45rem;
-      cursor: pointer;
-      overflow: hidden;
-      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
-      white-space: nowrap;
-    }
-
-    .submit-button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
-      background: linear-gradient(135deg, #38f8ff 0%, #0369a1 100%);
-    }
-
-    .submit-button:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .submit-button:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .btn-arrow {
-      width: 15px;
-      height: 15px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition: transform 0.2s ease;
-    }
-
-    .submit-button:hover:not(:disabled) .btn-arrow {
-      transform: translateX(3px);
-    }
-
-    /* Message / Status Alert Box */
-    .feedback-message {
-      margin-top: 1rem;
-      font-size: 0.85rem;
-      font-family: var(--font-mono);
-      min-height: 24px;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-    }
-
-    .feedback-message.error {
-      color: var(--danger-neon);
-      animation: shake 0.4s ease-in-out;
-    }
-
-    .feedback-message.success {
-      color: var(--emerald-neon);
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
-    }
-
-    /* Feature Badges Grid */
-    .features-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem 1.25rem;
-      margin-top: 2.5rem;
-    }
-
-    .feature-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
-      color: var(--text-subtle);
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 0.4rem 0.85rem;
-      border-radius: 8px;
-    }
-
-    .feature-item svg {
-      width: 14px;
-      height: 14px;
-      stroke: var(--cyan-neon);
-    }
-
-    /* Footer */
-    footer {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.8rem;
-      color: var(--text-subtle);
-    }
-
-    @media (min-width: 640px) {
-      footer {
-        flex-direction: row;
-        justify-content: space-between;
-      }
-    }
-
-    .security-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: #94a3b8;
-    }
-
-    .security-badge svg {
-      width: 14px;
-      height: 14px;
-      stroke: var(--emerald-neon);
-    }
-
-    /* Accessibility Focus styles */
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid var(--cyan-neon);
-      outline-offset: 3px;
-    }
-  </style>
+  <title>Pura Lifesciences — Advancing Healthcare Through Innovation &amp; Excellence</title>
+  <meta name="description" content="Pura Lifesciences delivers advanced medical devices, surgical instruments, and trusted healthcare solutions across India.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/custom.css">
 </head>
-<body>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-soft-mint selection:text-deep-midnight-navy">
 
-  <!-- Ambient Background & Cyber Grid -->
-  <div class="viewport-bg" aria-hidden="true">
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
-    <div class="ambient-glow glow-3"></div>
-    <div class="cyber-grid"></div>
-    <div class="scanline"></div>
-  </div>
-
-  <div class="app-wrapper">
-    <!-- Header -->
-    <header>
-      <a href="https://bajajclaims.tech" class="brand" aria-label="Bajaj Claims Engine Homepage">
-        <div class="brand-icon">
-          <!-- Shield & Circuit Check SVG -->
-          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <polyline points="9 12 11 14 15 10"></polyline>
-          </svg>
-        </div>
-        <div class="brand-text-group">
-          <span class="brand-name">Bajaj Claims Engine</span>
-          <span class="brand-domain">bajajclaims.tech</span>
+  <!-- Sticky Corporate Navigation -->
+  <header id="site-header" data-sticky-transition="true" class="fixed top-0 inset-x-0 z-50 transition-colors duration-state-change ease-state-change bg-transparent border-b border-pure-white/10">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-medical-teal rounded-sm">
+        <div class="bg-pure-white rounded-sm px-2.5 py-1.5 flex items-center gap-2 shadow-sm">
+          <img src="assets/images/pura-logo.png" alt="Pura Lifesciences" class="h-8 w-auto object-contain">
         </div>
       </a>
 
-      <div class="header-pills">
-        <div class="status-badge" role="status" aria-live="polite">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>CLAIMS ENGINE V3.0 &bull; ONLINE SOON</span>
-        </div>
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="index.html" data-nav-link data-active-nav class="font-label text-label-lg text-soft-aqua transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="about.html" data-nav-link class="font-label text-label-lg text-on-deep-midnight-navy/90 hover:text-medical-teal transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">About Us</span>
+        </a>
+        <a href="specializations.html" data-nav-link class="font-label text-label-lg text-on-deep-midnight-navy/90 hover:text-medical-teal transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Specializations</span>
+        </a>
+        <a href="partners.html" data-nav-link class="font-label text-label-lg text-on-deep-midnight-navy/90 hover:text-medical-teal transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Our Partners</span>
+        </a>
+        <a href="growth.html" data-nav-link class="font-label text-label-lg text-on-deep-midnight-navy/90 hover:text-medical-teal transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Our Growth</span>
+        </a>
+        <a href="compliance.html" data-nav-link class="font-label text-label-lg text-on-deep-midnight-navy/90 hover:text-medical-teal transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Compliance</span>
+        </a>
+        <a href="contact.html" data-nav-link class="font-label text-label-lg text-on-deep-midnight-navy/90 hover:text-medical-teal transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+      </nav>
+
+      <div class="hidden lg:flex items-center shrink-0">
+        <a href="contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg hover:bg-teal-action transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Enquire Now</span>
+        </a>
       </div>
-    </header>
 
-    <!-- Main Content -->
-    <main>
-      <div class="chip">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-        </svg>
-        Autonomous InsurTech &amp; Adjudication AI
-      </div>
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-pure-white/25 text-on-deep-midnight-navy">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
 
-      <h1 class="headline">
-        Something Big is Brewing &mdash;<br>
-        <span class="gradient-text">Coming Soon</span>
-      </h1>
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden bg-pure-white border-t border-light-outline-variant px-gutter-lg py-gutter-lg">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+        <a href="index.html" class="font-label text-label-lg text-medical-teal py-1" data-design-text-token="label-lg">Home</a>
+        <a href="about.html" class="font-label text-label-lg text-deep-midnight-navy py-1" data-design-text-token="label-lg">About Us</a>
+        <a href="specializations.html" class="font-label text-label-lg text-deep-midnight-navy py-1" data-design-text-token="label-lg">Specializations</a>
+        <a href="partners.html" class="font-label text-label-lg text-deep-midnight-navy py-1" data-design-text-token="label-lg">Our Partners</a>
+        <a href="growth.html" class="font-label text-label-lg text-deep-midnight-navy py-1" data-design-text-token="label-lg">Our Growth</a>
+        <a href="compliance.html" class="font-label text-label-lg text-deep-midnight-navy py-1" data-design-text-token="label-lg">Compliance</a>
+        <a href="contact.html" class="font-label text-label-lg text-deep-midnight-navy py-1" data-design-text-token="label-lg">Contact</a>
+        <a href="contact.html" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg" data-design-text-token="label-lg">Enquire Now</a>
+      </nav>
+    </div>
+  </header>
 
-      <p class="subhead">
-        Pioneering autonomous intelligence for end-to-end insurance claims processing. 
-        Zero-touch fraud adjudication, sub-second document forensics, and automated settlements.
-      </p>
+  <main>
+    <!-- SECTION 01: PREMIUM HERO EXPERIENCE -->
+    <section id="hero" class="relative bg-deep-midnight-navy text-on-deep-midnight-navy overflow-hidden pt-28 pb-gutter-xl lg:pt-36 lg:pb-16">
+      <div aria-hidden="true" class="hero-ambient-glow pointer-events-none absolute -top-32 right-0 w-[640px] h-[640px] rounded-full bg-medical-teal/20 blur-3xl"></div>
 
-      <!-- Email Capture Form -->
-      <div class="form-container">
-        <form class="notify-form" id="notifyForm" novalidate>
-          <div class="input-wrapper">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            <label for="emailInput" class="visually-hidden" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Corporate email address</label>
-            <input 
-              type="email" 
-              id="emailInput" 
-              name="email" 
-              class="notify-input" 
-              placeholder="Enter your corporate email..." 
-              autocomplete="email"
-              spellcheck="false"
-              maxlength="100"
-              required
-            >
+      <div class="relative max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-0.5 bg-medical-teal" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase text-soft-aqua" data-design-text-token="label-sm">Medical Technology &amp; Healthcare Solutions</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-on-deep-midnight-navy text-balance">Advancing Healthcare Through Innovation &amp; Excellence.</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-deep-midnight-navy/85 max-w-prose text-pretty">Pura Lifesciences delivers advanced medical devices, surgical instruments and trusted healthcare solutions, connecting global medical innovations with the evolving needs of healthcare professionals.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="specializations.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg hover:bg-teal-action transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Explore Our Specializations</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="contact.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm border border-pure-white/30 text-on-deep-midnight-navy font-label text-label-lg hover:bg-pure-white/10 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Partner With Us</span>
+              </a>
+            </div>
           </div>
-          <button type="submit" class="submit-button" id="submitBtn">
-            <span>Notify Me</span>
-            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
+
+          <!-- Right Column -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-md overflow-hidden border border-pure-white/15 bg-navy-surface-elevated">
+              <img src="assets/images/operating-theatre.png" alt="Contemporary operating theatre with surgical professionals and advanced medical technology" class="w-full h-[340px] lg:h-[460px] object-cover">
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-tr from-deep-midnight-navy/65 via-deep-midnight-navy/15 to-transparent"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="mt-gutter-xl pt-gutter-md flex justify-center">
+          <a href="#trust-indicators" aria-label="Scroll to corporate trust indicators" class="inline-flex flex-col items-center gap-1 text-on-deep-midnight-navy/60 hover:text-soft-aqua transition-colors">
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Scroll</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">keyboard_arrow_down</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: CORPORATE TRUST INDICATORS -->
+    <section id="trust-indicators" aria-label="Corporate Trust Indicators" class="bg-cool-grey border-b border-light-outline-variant py-section-sm">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-light-outline-variant">
+          <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile lg:text-display-lg text-deep-midnight-navy tabular-nums" data-design-text-token="display-lg">2021</span>
+            <span class="font-label text-label-lg text-muted-slate" data-design-text-token="label-lg">Company Established</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile lg:text-display-lg text-deep-midnight-navy tabular-nums" data-design-text-token="display-lg">3</span>
+            <span class="font-label text-label-lg text-muted-slate" data-design-text-token="label-lg">Office Locations</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile lg:text-display-lg text-medical-teal tabular-nums" data-design-text-token="display-lg">8</span>
+            <span class="font-label text-label-lg text-muted-slate" data-design-text-token="label-lg">Medical Specializations</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile lg:text-display-lg text-deep-midnight-navy tabular-nums" data-design-text-token="display-lg">8</span>
+            <span class="font-label text-label-lg text-muted-slate" data-design-text-token="label-lg">Named Brand Affiliations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ABOUT PURA LIFESCIENCES -->
+    <section id="about" class="bg-pure-white py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Visual -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-md overflow-hidden border border-light-outline-variant bg-soft-mint">
+              <img src="assets/images/clinical-specialists.png" alt="Medical technology specialists reviewing precision surgical instruments in a clinical setting" class="w-full h-[360px] lg:h-[440px] object-cover">
+              <div class="absolute bottom-gutter-md left-gutter-md bg-deep-midnight-navy text-on-deep-midnight-navy px-gutter-md py-2 rounded-sm">
+                <span class="font-label text-label-sm uppercase text-soft-aqua" data-design-text-token="label-sm">Est. July 2021</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Content -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg lg:pl-gutter-lg">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">About Pura Lifesciences</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+              Connecting Medical Innovation with Better Healthcare.
+            </h2>
+
+            <div class="flex flex-col gap-gutter-md">
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Founded in July 2021, Pura Lifesciences is a dynamic and fast-growing medical technology company committed to enhancing patient care through advanced medical devices, surgical instruments and healthcare solutions.
+              </p>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                We serve hospitals, clinics and healthcare professionals across Maharashtra and Madhya Pradesh, as well as Army hospitals in Maharashtra, West Bengal, Andhra Pradesh, Telangana and Karnataka. Through strong partnerships with globally recognized healthcare brands, we provide reliable medical products supported by expert service and technical assistance.
+              </p>
+            </div>
+
+            <div class="pt-gutter-sm">
+              <a href="about.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm border border-deep-midnight-navy text-deep-midnight-navy bg-pure-white font-label text-label-lg hover:bg-deep-midnight-navy hover:text-on-deep-midnight-navy transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Discover Our Company</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: OUR MEDICAL SPECIALIZATIONS -->
+    <section id="specializations" class="bg-cool-grey py-section-lg border-y border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-lg mb-section-sm">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Our Expertise</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+              Comprehensive Solutions Across Critical Medical Specialties.
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Delivering advanced medical devices and surgical solutions across a broad spectrum of clinical disciplines.
+            </p>
+          </div>
+          <a href="specializations.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-teal-action hover:text-teal-action transition-colors">
+            <span data-design-text-token="label-lg">Explore All Specializations</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- 01. Cardiac Surgery -->
+          <a href="specializations.html#cardiac-surgery" data-specialty-id="cardiac-surgery" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full hover:border-medical-teal hover:bg-soft-mint/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-medical-teal tabular-nums" data-design-text-token="label-sm">01.</span>
+                <div class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center">
+                  <svg class="w-5 h-5 text-deep-midnight-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8.5 4c2 0 3.5 1 3.5 2.5C12 5 13.5 4 15.5 4 19.5 4 22.5 7.5 21 11.5 19 16.5 12 21 12 21z"></path>
+                    <path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17" stroke="#087F82"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Cardiac Surgery</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Instruments and devices for bypass, valve replacement and minimally invasive heart procedures.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">View Specialty</span>
+              <span class="material-symbols-outlined text-title-md text-deep-midnight-navy group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- 02. Cardiology -->
+          <a href="specializations.html#cardiology" data-specialty-id="cardiology" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full hover:border-medical-teal hover:bg-soft-mint/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-medical-teal tabular-nums" data-design-text-token="label-sm">02.</span>
+                <div class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center">
+                  <svg class="w-5 h-5 text-deep-midnight-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8"></circle>
+                    <path d="M5 12h3l2-4 3 8 2-4h4" stroke="#087F82"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Cardiology</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Interventional and structural heart solutions.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">View Specialty</span>
+              <span class="material-symbols-outlined text-title-md text-deep-midnight-navy group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- 03. Interventional Radiology -->
+          <a href="specializations.html#interventional-radiology" data-specialty-id="interventional-radiology" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full hover:border-medical-teal hover:bg-soft-mint/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-medical-teal tabular-nums" data-design-text-token="label-sm">03.</span>
+                <div class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center">
+                  <svg class="w-5 h-5 text-deep-midnight-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" stroke="#087F82"></circle>
+                    <path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path>
+                    <circle cx="12" cy="12" r="7" stroke-dasharray="3 3"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Interventional Radiology</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Devices for vascular access, embolization and image-guided procedures.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">View Specialty</span>
+              <span class="material-symbols-outlined text-title-md text-deep-midnight-navy group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- 04. General Surgery -->
+          <a href="specializations.html#general-surgery" data-specialty-id="general-surgery" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full hover:border-medical-teal hover:bg-soft-mint/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-medical-teal tabular-nums" data-design-text-token="label-sm">04.</span>
+                <div class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center">
+                  <svg class="w-5 h-5 text-deep-midnight-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 4L6 16l-2 4 4-2L20 6a1.4 1.4 0 0 0-2-2z"></path>
+                    <path d="M14 8l2 2" stroke="#087F82"></path>
+                    <path d="M4 20h16" stroke="#087F82"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">General Surgery</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  High-quality instruments and devices designed to support surgical precision.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">View Specialty</span>
+              <span class="material-symbols-outlined text-title-md text-deep-midnight-navy group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- 05. Intensive Care -->
+          <a href="specializations.html#intensive-care" data-specialty-id="intensive-care" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full hover:border-medical-teal hover:bg-soft-mint/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-medical-teal tabular-nums" data-design-text-token="label-sm">05.</span>
+                <div class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center">
+                  <svg class="w-5 h-5 text-deep-midnight-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                    <path d="M7 10h2l1.5-3 2 6 1.5-3h3" stroke="#087F82"></path>
+                    <path d="M8 20h8M12 16v4"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Intensive Care</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Critical care devices supporting life-saving interventions.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">View Specialty</span>
+              <span class="material-symbols-outlined text-title-md text-deep-midnight-navy group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- 06. Surgical Instruments -->
+          <a href="specializations.html#surgical-instruments" data-specialty-id="surgical-instruments" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full hover:border-medical-teal hover:bg-soft-mint/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-medical-teal tabular-nums" data-design-text-token="label-sm">06.</span>
+                <div class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center">
+                  <svg class="w-5 h-5 text-deep-midnight-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 3l6 12M18 3l-6 12"></path>
+                    <circle cx="8" cy="18" r="2.5" stroke="#087F82"></circle>
+                    <circle cx="16" cy="18" r="2.5" stroke="#087F82"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Surgical Instruments</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Precision medical instruments from global healthcare manufacturers.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">View Specialty</span>
+              <span class="material-symbols-outlined text-title-md text-deep-midnight-navy group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- 07. Anaesthesia -->
+          <a href="specializations.html#anaesthesia" data-specialty-id="anaesthesia" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full hover:border-medical-teal hover:bg-soft-mint/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-medical-teal tabular-nums" data-design-text-token="label-sm">07.</span>
+                <div class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center">
+                  <svg class="w-5 h-5 text-deep-midnight-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 3h6v4H9z"></path>
+                    <path d="M12 7v4M7 11h10a2 2 0 0 1 2 2v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5a2 2 0 0 1 2-2z"></path>
+                    <path d="M9 16h6" stroke="#087F82"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Anaesthesia</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Equipment supporting safe and effective anaesthetic management.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">View Specialty</span>
+              <span class="material-symbols-outlined text-title-md text-deep-midnight-navy group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- 08. Orthopaedics -->
+          <a href="specializations.html#orthopaedics" data-specialty-id="orthopaedics" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full hover:border-medical-teal hover:bg-soft-mint/40 transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-medical-teal tabular-nums" data-design-text-token="label-sm">08.</span>
+                <div class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center">
+                  <svg class="w-5 h-5 text-deep-midnight-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 4a2.5 2.5 0 0 1 6 0c0 1.5-1 2.5-1 4v8c0 1.5 1 2.5 1 4a2.5 2.5 0 0 1-6 0c0-1.5 1-2.5 1-4V8c0-1.5-1-2.5-1-4z"></path>
+                    <path d="M7 12h10" stroke="#087F82"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Orthopaedics</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Trauma and joint replacement instruments and solutions.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">View Specialty</span>
+              <span class="material-symbols-outlined text-title-md text-deep-midnight-navy group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: OUR GLOBAL HEALTHCARE PARTNERS -->
+    <section id="partners" class="bg-pure-white py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mb-section-sm">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Our Partners</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+              Built on Partnerships. Driven by Innovation.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              We proudly represent and distribute products from globally recognized and trusted healthcare brands, enabling us to deliver innovative, high-performance medical solutions.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Authorized Partner</span>
+            <h3 class="font-title text-title-md text-deep-midnight-navy" data-design-text-token="title-md">B. L. Lifesciences Pvt. Ltd.</h3>
+          </article>
+
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Structural Heart</span>
+            <h3 class="font-title text-title-md text-deep-midnight-navy" data-design-text-token="title-md">Abbott — Structural Heart Division.</h3>
+          </article>
+
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Cardiovascular</span>
+            <h3 class="font-title text-title-md text-deep-midnight-navy" data-design-text-token="title-md">Medtronic — Cardiac Rhythm &amp; Cardiovascular Division.</h3>
+          </article>
+
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Perfusion</span>
+            <h3 class="font-title text-title-md text-deep-midnight-navy" data-design-text-token="title-md">Magnet Medical Pvt. Ltd. — Perfusion Cannulas.</h3>
+          </article>
+
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Surgical Precision</span>
+            <h3 class="font-title text-title-md text-deep-midnight-navy" data-design-text-token="title-md">RF Surgicals — Indian Instruments.</h3>
+          </article>
+
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Diagnostics</span>
+            <h3 class="font-title text-title-md text-deep-midnight-navy" data-design-text-token="title-md">Life Diagnostica — ACT Machine.</h3>
+          </article>
+
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Perioperative Care</span>
+            <h3 class="font-title text-title-md text-deep-midnight-navy" data-design-text-token="title-md">R.K. Lifesciences — Surgical Disposables and Patient Warmer Machine.</h3>
+          </article>
+
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Clinical Simulation</span>
+            <h3 class="font-title text-title-md text-deep-midnight-navy" data-design-text-token="title-md">Maverick Solutions Pvt. Ltd. — ENT Simulators, High and Low Fidelity Mannequins.</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: WHY CHOOSE PURA LIFESCIENCES? -->
+    <section id="why-pura" class="bg-cool-grey py-section-lg border-y border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Why Choose Pura Lifesciences</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+              Excellence in Every Connection. Confidence in Every Solution.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-medical-teal" aria-hidden="true"></span>
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Integrity</h3>
+              </div>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Transparent and ethical practices in every transaction.
+              </p>
+            </article>
+
+            <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-medical-teal" aria-hidden="true"></span>
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Innovation</h3>
+              </div>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Delivering the latest and most effective medical technologies.
+              </p>
+            </article>
+
+            <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-medical-teal" aria-hidden="true"></span>
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Service Excellence</h3>
+              </div>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Dedicated after-sales service and technical support.
+              </p>
+            </article>
+
+            <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-medical-teal" aria-hidden="true"></span>
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Customer Focus</h3>
+              </div>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Building long-term partnerships with clients and stakeholders.
+              </p>
+            </article>
+
+            <article class="sm:col-span-2 bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-medical-teal" aria-hidden="true"></span>
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Reliability</h3>
+              </div>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Supplying approved, high-quality and clinically validated products.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: BUSINESS GROWTH & PERFORMANCE -->
+    <section id="growth" class="bg-pure-white py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Our Journey</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+                Consistent Growth. Stronger Partnerships. Greater Impact.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Our growth reflects an expanding client base, increasing product reach and the trust of our healthcare partners.
+              </p>
+            </div>
+
+            <div class="bg-soft-mint border border-soft-aqua rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-deep-midnight-navy" data-design-text-token="label-sm">FY 2025–26 Annual Sales Revenue</span>
+              <span class="font-display text-display-lg-mobile lg:text-display-lg text-deep-midnight-navy tabular-nums" data-design-text-token="display-lg">₹10,06,22,344</span>
+            </div>
+
+            <div class="border border-light-outline-variant rounded-sm overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-cool-grey border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-3 font-label text-label-sm uppercase text-deep-midnight-navy" data-design-text-token="label-sm">Financial Year</th>
+                    <th class="px-gutter-md py-3 font-label text-label-sm uppercase text-deep-midnight-navy text-right" data-design-text-token="label-sm">Annual Sales Revenue</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td class="px-gutter-md py-2.5 font-body text-body-sm text-deep-charcoal tabular-nums" data-design-text-token="body-sm">2021–22</td>
+                    <td class="px-gutter-md py-2.5 font-body text-body-sm text-deep-midnight-navy text-right tabular-nums" data-design-text-token="body-sm">₹50,47,439</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-2.5 font-body text-body-sm text-deep-charcoal tabular-nums" data-design-text-token="body-sm">2022–23</td>
+                    <td class="px-gutter-md py-2.5 font-body text-body-sm text-deep-midnight-navy text-right tabular-nums" data-design-text-token="body-sm">₹4,65,98,658</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-2.5 font-body text-body-sm text-deep-charcoal tabular-nums" data-design-text-token="body-sm">2023–24</td>
+                    <td class="px-gutter-md py-2.5 font-body text-body-sm text-deep-midnight-navy text-right tabular-nums" data-design-text-token="body-sm">₹5,47,04,950</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-2.5 font-body text-body-sm text-deep-charcoal tabular-nums" data-design-text-token="body-sm">2024–25</td>
+                    <td class="px-gutter-md py-2.5 font-body text-body-sm text-deep-midnight-navy text-right tabular-nums" data-design-text-token="body-sm">₹8,66,22,344</td>
+                  </tr>
+                  <tr class="bg-soft-mint/60">
+                    <td class="px-gutter-md py-2.5 font-label text-label-lg text-deep-midnight-navy tabular-nums" data-design-text-token="label-lg">2025–26</td>
+                    <td class="px-gutter-md py-2.5 font-label text-label-lg text-teal-action text-right tabular-nums" data-design-text-token="label-lg">₹10,06,22,344</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-cool-grey border border-light-outline-variant rounded-sm p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Five-Year Revenue Performance</h3>
+                <span id="chart-selected-label" class="font-body text-body-sm text-muted-slate tabular-nums" data-design-text-token="body-sm">Select or hover a financial year to inspect revenue</span>
+              </div>
+              <span id="chart-selected-value" class="font-title text-title-lg text-teal-action tabular-nums" data-design-text-token="title-lg">₹10,06,22,344</span>
+            </div>
+
+            <div class="h-[320px] flex items-end justify-between gap-gutter-md pt-gutter-xl pb-gutter-sm px-gutter-sm">
+              <button type="button" data-year="2021–22" data-revenue="₹50,47,439" class="chart-bar-btn group flex-1 h-full flex flex-col justify-end items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-medical-teal rounded-sm">
+                <span class="font-body text-body-sm text-deep-midnight-navy tabular-nums opacity-80 group-hover:opacity-100" data-design-text-token="body-sm">₹50.5L</span>
+                <div class="w-full max-w-[72px] bg-deep-midnight-navy/25 group-hover:bg-deep-midnight-navy rounded-t-sm transition-all duration-chart-bar ease-chart-bar" style="height: 6%;"></div>
+                <span class="font-label text-label-sm text-muted-slate tabular-nums" data-design-text-token="label-sm">2021–22</span>
+              </button>
+
+              <button type="button" data-year="2022–23" data-revenue="₹4,65,98,658" class="chart-bar-btn group flex-1 h-full flex flex-col justify-end items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-medical-teal rounded-sm">
+                <span class="font-body text-body-sm text-deep-midnight-navy tabular-nums opacity-80 group-hover:opacity-100" data-design-text-token="body-sm">₹4.66Cr</span>
+                <div class="w-full max-w-[72px] bg-deep-midnight-navy/50 group-hover:bg-deep-midnight-navy rounded-t-sm transition-all duration-chart-bar ease-chart-bar" style="height: 38%;"></div>
+                <span class="font-label text-label-sm text-muted-slate tabular-nums" data-design-text-token="label-sm">2022–23</span>
+              </button>
+
+              <button type="button" data-year="2023–24" data-revenue="₹5,47,04,950" class="chart-bar-btn group flex-1 h-full flex flex-col justify-end items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-medical-teal rounded-sm">
+                <span class="font-body text-body-sm text-deep-midnight-navy tabular-nums opacity-80 group-hover:opacity-100" data-design-text-token="body-sm">₹5.47Cr</span>
+                <div class="w-full max-w-[72px] bg-deep-midnight-navy/70 group-hover:bg-deep-midnight-navy rounded-t-sm transition-all duration-chart-bar ease-chart-bar" style="height: 45%;"></div>
+                <span class="font-label text-label-sm text-muted-slate tabular-nums" data-design-text-token="label-sm">2023–24</span>
+              </button>
+
+              <button type="button" data-year="2024–25" data-revenue="₹8,66,22,344" class="chart-bar-btn group flex-1 h-full flex flex-col justify-end items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-medical-teal rounded-sm">
+                <span class="font-body text-body-sm text-deep-midnight-navy tabular-nums opacity-80 group-hover:opacity-100" data-design-text-token="body-sm">₹8.66Cr</span>
+                <div class="w-full max-w-[72px] bg-deep-midnight-navy group-hover:bg-medical-teal rounded-t-sm transition-all duration-chart-bar ease-chart-bar" style="height: 70%;"></div>
+                <span class="font-label text-label-sm text-muted-slate tabular-nums" data-design-text-token="label-sm">2024–25</span>
+              </button>
+
+              <button type="button" data-year="2025–26" data-revenue="₹10,06,22,344" class="chart-bar-btn group flex-1 h-full flex flex-col justify-end items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-medical-teal rounded-sm">
+                <span class="font-label text-label-sm text-teal-action tabular-nums" data-design-text-token="label-sm">₹10.06Cr</span>
+                <div class="w-full max-w-[72px] bg-medical-teal group-hover:bg-teal-action rounded-t-sm transition-all duration-chart-bar ease-chart-bar" style="height: 82%;"></div>
+                <span class="font-label text-label-sm text-deep-midnight-navy tabular-nums" data-design-text-token="label-sm">2025–26</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: OUR GEOGRAPHICAL PRESENCE -->
+    <section id="presence" class="bg-cool-grey py-section-lg border-y border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="max-w-2xl mb-section-sm flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Our Network</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+            Strategically Positioned to Serve Healthcare Professionals.
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            With offices in Pune, Nagpur and Indore, Pura Lifesciences maintains a regional presence to support its healthcare network.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- India Map -->
+          <div class="lg:col-span-6 bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-deep-midnight-navy" data-design-text-token="label-sm">Regional Office Network</span>
+              <span class="font-body text-body-sm text-teal-action" data-design-text-token="body-sm">Maharashtra &amp; Madhya Pradesh</span>
+            </div>
+            <div class="w-full flex items-center justify-center py-gutter-sm">
+              <svg viewBox="0 0 420 460" class="w-full max-w-[360px] h-auto" role="img" aria-label="Map of India highlighting Maharashtra and Madhya Pradesh with Pune, Nagpur, and Indore offices">
+                <path d="M165 20 L205 32 L228 60 L202 88 L224 115 L268 128 L312 135 L356 122 L385 148 L368 178 L345 170 L328 202 L298 214 L276 248 L244 282 L212 332 L192 385 L176 434 L154 395 L132 338 L112 276 L92 232 L62 204 L48 172 L78 152 L96 124 L118 96 L138 56 Z" fill="#F4F7F8" stroke="#DCE4E7" stroke-width="2"></path>
+                <path d="M126 168 L195 154 L242 168 L236 206 L178 218 L122 206 Z" fill="#E8F3F1" stroke="#087F82" stroke-width="1.5"></path>
+                <path d="M108 214 L182 216 L232 218 L244 256 L196 286 L134 294 L108 258 Z" fill="#092B3C" fill-opacity="0.10" stroke="#092B3C" stroke-width="1.5"></path>
+                <g>
+                  <circle cx="152" cy="186" r="10" fill="#087F82" fill-opacity="0.22"></circle>
+                  <circle cx="152" cy="186" r="5" fill="#075B60"></circle>
+                  <text x="164" y="182" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#092B3C">Indore</text>
+                </g>
+                <g>
+                  <circle cx="208" cy="232" r="10" fill="#087F82" fill-opacity="0.22"></circle>
+                  <circle cx="208" cy="232" r="5" fill="#075B60"></circle>
+                  <text x="220" y="236" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#092B3C">Nagpur</text>
+                </g>
+                <g>
+                  <circle cx="132" cy="264" r="12" fill="#087F82" fill-opacity="0.28"></circle>
+                  <circle cx="132" cy="264" r="6" fill="#092B3C"></circle>
+                  <text x="64" y="268" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#092B3C">Pune (HQ)</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3 Office Blocks -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Pune — Head Office</h3>
+                <a href="https://maps.google.com/?q=Pragati+Industrial+Complex+Kothrud+Pune+411029" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-teal-action hover:underline" data-design-text-token="label-sm">Directions</a>
+              </header>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Gala No. 20, 1st Floor, Pragati Industrial Complex, Survey No. 17, Plot No. 5, Near Joshi Railway Museum, Sangam Press Road, Kothrud, Pune – 411029.
+              </p>
+            </article>
+
+            <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Nagpur — Branch Office</h3>
+                <a href="https://maps.google.com/?q=Shivare+Bhavan+Sitabuldi+Nagpur+440012" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-teal-action hover:underline" data-design-text-token="label-sm">Directions</a>
+              </header>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Block No. F-3, 1st Floor, Shivare Bhavan, House No. 336, Baidyanath Lane, Koradi, Sitabuldi, Nagpur – 440012.
+              </p>
+            </article>
+
+            <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Indore — Branch Office</h3>
+                <a href="https://maps.google.com/?q=Bahumanjila+Bhavan+Telephone+Nagar+Indore+452016" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-teal-action hover:underline" data-design-text-token="label-sm">Directions</a>
+              </header>
+              <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+                Office No. 103, 1st Floor, Bahumanjila Bhavan, Muktai Nagar, New Line Telephone Nagar, Indore – 452016.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09: REGULATORY COMPLIANCE -->
+    <section id="compliance" class="bg-pure-white py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mb-section-sm">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Quality &amp; Compliance</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+              Committed to Quality, Safety and Regulatory Responsibility.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Pura Lifesciences operates in compliance with applicable state and national drug control laws.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-cool-grey border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Maharashtra</span>
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Pune Drug Licences</h3>
+              </div>
+              <span class="material-symbols-outlined text-teal-action text-title-lg" aria-hidden="true">description</span>
+            </header>
+            <div class="border-t border-light-outline-variant pt-gutter-md">
+              <p class="font-title text-title-md text-deep-midnight-navy tabular-nums" data-design-text-token="title-md">20B-459260 &amp; 21B-45926</p>
+            </div>
+          </article>
+
+          <article class="bg-cool-grey border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Maharashtra</span>
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Nagpur Drug Licences</h3>
+              </div>
+              <span class="material-symbols-outlined text-teal-action text-title-lg" aria-hidden="true">description</span>
+            </header>
+            <div class="border-t border-light-outline-variant pt-gutter-md">
+              <p class="font-title text-title-md text-deep-midnight-navy tabular-nums" data-design-text-token="title-md">20B-544762 &amp; 21B-544763</p>
+            </div>
+          </article>
+
+          <article class="bg-cool-grey border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Tax Registration</span>
+                <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">GST Registration</h3>
+              </div>
+              <span class="material-symbols-outlined text-teal-action text-title-lg" aria-hidden="true">verified_user</span>
+            </header>
+            <div class="border-t border-light-outline-variant pt-gutter-md">
+              <p class="font-title text-title-md text-deep-midnight-navy tabular-nums" data-design-text-token="title-md">27ABAFP6076G1Z3</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: OUR VISION FOR THE FUTURE -->
+    <section class="relative bg-deep-midnight-navy text-on-deep-midnight-navy py-section-lg overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-24 -bottom-24 w-[420px] h-[420px] rounded-full bg-medical-teal/20 blur-3xl"></div>
+      <div class="relative max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="max-w-3xl flex flex-col gap-gutter-lg">
+          <span class="font-label text-label-sm uppercase text-soft-aqua" data-design-text-token="label-sm">Our Vision for the Future</span>
+          <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-on-deep-midnight-navy text-balance" data-design-text-token="display-lg">
+            Shaping the Future of Medical Technology.
+          </h2>
+          <p class="font-body text-body-lg text-on-deep-midnight-navy/85 text-pretty" data-design-text-token="body-lg">
+            With a strong foundation and an expanding product portfolio, Pura Lifesciences is committed to ongoing innovation, stronger partnerships and delivering life-enhancing healthcare solutions that empower practitioners and patients.
+          </p>
+          <div class="pt-gutter-sm">
+            <a href="contact.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg hover:bg-teal-action transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Let&#39;s Build Better Healthcare Together</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: CONTACT & BUSINESS ENQUIRIES -->
+    <section id="contact" class="bg-cool-grey py-section-lg border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Contact &amp; Business Enquiries</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+                Let&#39;s Build Stronger Healthcare Partnerships.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Connect with Pura Lifesciences to explore our medical solutions, product portfolio and partnership opportunities.
+              </p>
+            </div>
+
+            <div class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <a href="mailto:puralifesciences@gmail.com" class="flex items-start gap-gutter-md group">
+                <span class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-deep-midnight-navy text-title-md" aria-hidden="true">mail</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm uppercase text-muted-slate" data-design-text-token="label-sm">Email</span>
+                  <span class="font-body text-body-md text-deep-midnight-navy group-hover:text-medical-teal transition-colors" data-design-text-token="body-md">puralifesciences@gmail.com</span>
+                </div>
+              </a>
+
+              <div class="flex items-start gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+                <span class="w-10 h-10 rounded-sm bg-soft-mint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-deep-midnight-navy text-title-md" aria-hidden="true">call</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm uppercase text-muted-slate" data-design-text-token="label-sm">Phone</span>
+                  <div class="flex flex-wrap items-center gap-gutter-md">
+                    <a href="tel:9890016661" class="font-body text-body-md text-deep-midnight-navy hover:text-medical-teal tabular-nums transition-colors" data-design-text-token="body-md">9890016661</a>
+                    <a href="tel:9552503592" class="font-body text-body-md text-deep-midnight-navy hover:text-medical-teal tabular-nums transition-colors" data-design-text-token="body-md">9552503592</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contact-form" action="/api/enquiry" method="POST" data-endpoint="/api/enquiry" class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-deep-midnight-navy" data-design-text-token="label-lg">Full Name</span>
+                  <input type="text" name="name" required placeholder="Dr. Ananya Deshmukh" class="w-full px-gutter-md py-3 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-deep-midnight-navy" data-design-text-token="label-lg">Organisation / Hospital</span>
+                  <input type="text" name="organisation" required placeholder="Hospital or Medical Institution" class="w-full px-gutter-md py-3 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-deep-midnight-navy" data-design-text-token="label-lg">Business Email</span>
+                  <input type="email" name="email" required placeholder="procurement@hospital.org" inputmode="email" class="w-full px-gutter-md py-3 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-deep-midnight-navy" data-design-text-token="label-lg">Contact Number</span>
+                  <input type="tel" name="phone" required placeholder="+91 98900 16661" inputmode="tel" class="w-full px-gutter-md py-3 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-deep-midnight-navy" data-design-text-token="label-lg">Area of Interest</span>
+                <select name="interest" class="w-full px-gutter-md py-3 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+                  <option value="Cardiac Surgery">Cardiac Surgery &amp; Cardiology</option>
+                  <option value="Interventional Radiology">Interventional Radiology</option>
+                  <option value="General Surgery">General Surgery &amp; Surgical Instruments</option>
+                  <option value="Intensive Care">Intensive Care &amp; Anaesthesia</option>
+                  <option value="Orthopaedics">Orthopaedics</option>
+                  <option value="Partnership">Global Brand Partnership</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-deep-midnight-navy" data-design-text-token="label-lg">Message</span>
+                <textarea name="message" rows="4" required placeholder="Share your clinical or procurement requirements..." class="w-full px-gutter-md py-3 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:border-medical-teal focus:ring-1 focus:ring-medical-teal"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg hover:bg-deep-midnight-navy transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Submit Enquiry</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                </button>
+                <span id="form-feedback" hidden class="font-body text-body-sm text-medical-teal" role="status" data-design-text-token="body-sm">
+                  Thank you. Your enquiry has been recorded for our clinical team.
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 05. FOOTER DESIGN -->
+  <footer class="bg-deep-midnight-navy text-on-deep-midnight-navy pt-section-lg pb-gutter-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-section-sm border-b border-pure-white/15">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="bg-pure-white rounded-sm px-3 py-2 self-start">
+            <img src="assets/images/pura-logo.png" alt="Pura Lifesciences" class="h-9 w-auto object-contain">
+          </div>
+          <p class="font-title text-title-md text-on-deep-midnight-navy" data-design-text-token="title-md">
+            Advancing Healthcare Through Innovation &amp; Excellence.
+          </p>
+          <p class="font-body text-body-sm text-on-deep-midnight-navy/75 max-w-sm text-pretty" data-design-text-token="body-sm">
+            An Indian medical technology and healthcare solutions company connecting global medical innovations with hospitals, clinics, and clinical professionals.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-sm uppercase text-soft-aqua" data-design-text-token="label-sm">Company</h3>
+          <nav aria-label="Footer Navigation" class="flex flex-col gap-gutter-xs">
+            <a href="about.html" class="font-body text-body-sm text-on-deep-midnight-navy/80 hover:text-soft-aqua" data-design-text-token="body-sm">About Us</a>
+            <a href="specializations.html" class="font-body text-body-sm text-on-deep-midnight-navy/80 hover:text-soft-aqua" data-design-text-token="body-sm">Specializations</a>
+            <a href="partners.html" class="font-body text-body-sm text-on-deep-midnight-navy/80 hover:text-soft-aqua" data-design-text-token="body-sm">Our Partners</a>
+            <a href="growth.html" class="font-body text-body-sm text-on-deep-midnight-navy/80 hover:text-soft-aqua" data-design-text-token="body-sm">Our Growth</a>
+            <a href="compliance.html" class="font-body text-body-sm text-on-deep-midnight-navy/80 hover:text-soft-aqua" data-design-text-token="body-sm">Compliance</a>
+          </nav>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-sm uppercase text-soft-aqua" data-design-text-token="label-sm">Contact</h3>
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-deep-midnight-navy/80">
+            <a href="mailto:puralifesciences@gmail.com" class="hover:text-soft-aqua" data-design-text-token="body-sm">puralifesciences@gmail.com</a>
+            <span class="tabular-nums" data-design-text-token="body-sm">9890016661 / 9552503592</span>
+            <span class="pt-gutter-xs text-on-deep-midnight-navy/70" data-design-text-token="body-sm">Pune (Head Office) · Nagpur · Indore</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-deep-midnight-navy/65" data-design-text-token="body-sm">
+          © 2026 Pura Lifesciences. All rights reserved.
+        </p>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="compliance.html" class="font-body text-body-sm text-on-deep-midnight-navy/65 hover:text-soft-aqua" data-design-text-token="body-sm">Privacy Policy</a>
+          <a href="compliance.html" class="font-body text-body-sm text-on-deep-midnight-navy/65 hover:text-soft-aqua" data-design-text-token="body-sm">Terms and Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Specialty Detail Popup Modal -->
+  <div id="specialty-modal"
+       hidden
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="specialty-modal-title"
+       aria-describedby="specialty-modal-desc"
+       class="fixed inset-0 z-[100] flex items-center justify-center p-gutter-md sm:p-gutter-lg">
+    <div id="specialty-modal-backdrop" class="specialty-modal-backdrop absolute inset-0 bg-deep-midnight-navy/65 backdrop-blur-sm"></div>
+    <div class="specialty-modal-card relative z-10 w-full max-w-[540px] max-h-[90vh] overflow-y-auto bg-pure-white border border-light-outline-variant rounded-md shadow-2xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <span id="specialty-modal-number" class="font-label text-label-lg text-medical-teal tabular-nums pt-1">01.</span>
+        <div class="flex items-center gap-gutter-sm">
+          <div id="specialty-modal-icon" class="w-12 h-12 rounded-sm bg-soft-mint flex items-center justify-center"></div>
+          <button id="specialty-modal-close"
+                  type="button"
+                  aria-label="Close specialty details"
+                  class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline-variant text-deep-midnight-navy hover:border-medical-teal hover:text-medical-teal hover:bg-soft-mint/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-medical-teal transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
           </button>
-        </form>
-
-        <div id="feedbackMessage" class="feedback-message" role="alert" aria-live="polite"></div>
+        </div>
       </div>
 
-      <!-- Feature Strip -->
-      <div class="features-strip" aria-label="Key Claims Capabilities">
-        <div class="feature-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-          <span>Automated Claim Bots</span>
-        </div>
-        <div class="feature-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M12 6v6l4 2"></path>
-          </svg>
-          <span>Sub-Second Settlement</span>
-        </div>
-        <div class="feature-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-          <span>Cognitive Fraud Guard</span>
-        </div>
-        <div class="feature-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>BFSI Zero-Trust Core</span>
-        </div>
+      <div class="flex flex-col gap-gutter-md">
+        <h2 id="specialty-modal-title" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-deep-midnight-navy"></h2>
+        <div id="specialty-modal-desc" class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant text-pretty leading-relaxed"></div>
+        <div id="specialty-modal-highlights" class="flex flex-wrap gap-gutter-xs pt-gutter-xs"></div>
       </div>
-    </main>
 
-    <!-- Footer -->
-    <footer>
-      <div class="security-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-        </svg>
-        <span>CSP Hardened &bull; BFSI Grade &bull; Zero External CDNs</span>
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <a id="specialty-modal-page-link"
+           href="specializations.html"
+           class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-deep-midnight-navy hover:text-medical-teal transition-colors duration-state-change ease-state-change">
+          <span>View Full Specializations</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="contact.html"
+           class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg hover:bg-teal-action transition-colors duration-state-change ease-state-change">
+          <span>Request Portfolio</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
       </div>
-      <div>
-        <span>&copy; <span id="year">2026</span> Bajaj Claims Engine (<a href="https://bajajclaims.tech" style="color:var(--cyan-neon);text-decoration:none;">bajajclaims.tech</a>). All rights reserved.</span>
-      </div>
-    </footer>
+    </div>
   </div>
 
-  <script>
-    (function () {
-      'use strict';
+  <script src="assets/js/main.js" defer></script>
 
-      // Year update
-      var yearEl = document.getElementById('year');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
 
-      var form = document.getElementById('notifyForm');
-      var emailInput = document.getElementById('emailInput');
-      var submitBtn = document.getElementById('submitBtn');
-      var feedback = document.getElementById('feedbackMessage');
-
-      // Comprehensive client-side email format regex
-      var EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
-
-      // Input sanitization to prevent injection & malicious payloads
-      function sanitizeInput(raw) {
-        if (typeof raw !== 'string') return '';
-        return raw.trim()
-          .replace(/[\u0000-\u001F\u007F-\u009F]/g, '') // remove control characters
-          .slice(0, 100);
-      }
-
-      function setFeedback(text, isError) {
-        if (!feedback) return;
-        feedback.textContent = text;
-        feedback.className = 'feedback-message ' + (isError ? 'error' : 'success');
-      }
-
-      function clearFeedback() {
-        if (!feedback) return;
-        feedback.textContent = '';
-        feedback.className = 'feedback-message';
-      }
-
-      if (emailInput) {
-        emailInput.addEventListener('input', function () {
-          if (feedback && feedback.classList.contains('error')) {
-            clearFeedback();
-          }
-        });
-      }
-
-      if (form) {
-        form.addEventListener('submit', function (event) {
-          event.preventDefault();
-
-          var rawEmail = emailInput ? emailInput.value : '';
-          var cleanedEmail = sanitizeInput(rawEmail);
-
-          if (!cleanedEmail) {
-            setFeedback('Please enter your email address.', true);
-            if (emailInput) emailInput.focus();
-            return;
-          }
-
-          if (!EMAIL_REGEX.test(cleanedEmail)) {
-            setFeedback('Please enter a valid corporate email address.', true);
-            if (emailInput) emailInput.focus();
-            return;
-          }
-
-          // UI processing state
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Securing spot...';
-          }
-
-          // Simulated secure registration handling
-          setTimeout(function () {
-            try {
-              var waitlistCount = (parseInt(localStorage.getItem('bce_waitlist_id'), 10) || 520) + 1;
-              localStorage.setItem('bce_waitlist_id', waitlistCount.toString());
-              
-              setFeedback('✓ Priority access confirmed! VIP ticket #BCE-' + waitlistCount + ' allocated.', false);
-              if (emailInput) {
-                emailInput.value = '';
-                emailInput.disabled = true;
-              }
-              if (submitBtn) {
-                submitBtn.textContent = 'Reserved';
-                submitBtn.style.background = '#10b981';
-                submitBtn.style.color = '#ffffff';
-                submitBtn.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.4)';
-              }
-            } catch (e) {
-              setFeedback('✓ Access confirmed. We will notify you at launch.', false);
-              if (submitBtn) submitBtn.textContent = 'Joined';
-            }
-          }, 650);
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+</body></html>

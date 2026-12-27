@@ -1,0 +1,29 @@
+<!-- COMPONENT: input-field-text -->
+<label class="flex flex-col gap-gutter-xs"
+       data-component-id="input-field-text"
+       data-component-type="input-field"
+       data-component-variant="text">
+  <span class="font-label text-label-lg text-deep-midnight-navy" data-design-text-token="label-lg">Full Name</span>
+  <input type="text"
+         name="name"
+         required
+         placeholder="Dr. Ananya Deshmukh"
+         class="w-full px-gutter-md py-3 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+</label>
+
+<!-- COMPONENT: input-field-icon -->
+<label class="flex flex-col gap-gutter-xs"
+       data-component-id="input-field-icon"
+       data-component-type="input-field"
+       data-component-variant="icon">
+  <span class="font-label text-label-lg text-deep-midnight-navy" data-design-text-token="label-lg">Business Email</span>
+  <div class="relative flex items-center">
+    <span class="material-symbols-outlined text-title-md text-muted-slate absolute left-gutter-md pointer-events-none" aria-hidden="true">mail</span>
+    <input type="email"
+           name="email"
+           required
+           inputmode="email"
+           placeholder="procurement@hospital.org"
+           class="w-full pl-11 pr-gutter-md py-3 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+  </div>
+</label>

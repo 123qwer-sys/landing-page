@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Pura Lifesciences</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <header class="sticky top-0 z-50 bg-pure-white border-b border-light-outline-variant shadow-sm">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="index.html" class="flex items-center shrink-0">
+        <img src="assets/images/pura-logo.png" alt="Pura Lifesciences" class="h-9 w-auto object-contain">
+      </a>
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="index.html" class="font-label text-label-lg text-deep-midnight-navy hover:text-medical-teal" data-design-text-token="label-lg">Home</a>
+        <a href="about.html" class="font-label text-label-lg text-medical-teal" data-design-text-token="label-lg">About Us</a>
+        <a href="specializations.html" class="font-label text-label-lg text-deep-midnight-navy hover:text-medical-teal" data-design-text-token="label-lg">Specializations</a>
+        <a href="partners.html" class="font-label text-label-lg text-deep-midnight-navy hover:text-medical-teal" data-design-text-token="label-lg">Our Partners</a>
+        <a href="growth.html" class="font-label text-label-lg text-deep-midnight-navy hover:text-medical-teal" data-design-text-token="label-lg">Our Growth</a>
+        <a href="compliance.html" class="font-label text-label-lg text-deep-midnight-navy hover:text-medical-teal" data-design-text-token="label-lg">Compliance</a>
+        <a href="contact.html" class="font-label text-label-lg text-deep-midnight-navy hover:text-medical-teal" data-design-text-token="label-lg">Contact</a>
+      </nav>
+      <div class="hidden lg:flex items-center shrink-0">
+        <a href="contact.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg hover:bg-teal-action transition-colors" data-design-text-token="label-lg">Enquire Now</a>
+      </div>
+    
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline-variant text-deep-midnight-navy">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+    <div id="mobile-menu" hidden class="lg:hidden bg-pure-white border-t border-light-outline-variant px-gutter-lg py-gutter-md">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-sm">
+        <a href="index.html" class="font-label text-label-lg text-deep-midnight-navy py-1.5" data-design-text-token="label-lg">Home</a>
+        <a href="about.html" aria-current="page" class="font-label text-label-lg text-medical-teal py-1.5" data-design-text-token="label-lg">About Us</a>
+        <a href="specializations.html" class="font-label text-label-lg text-deep-midnight-navy py-1.5" data-design-text-token="label-lg">Specializations</a>
+        <a href="partners.html" class="font-label text-label-lg text-deep-midnight-navy py-1.5" data-design-text-token="label-lg">Our Partners</a>
+        <a href="growth.html" class="font-label text-label-lg text-deep-midnight-navy py-1.5" data-design-text-token="label-lg">Our Growth</a>
+        <a href="compliance.html" class="font-label text-label-lg text-deep-midnight-navy py-1.5" data-design-text-token="label-lg">Compliance</a>
+        <a href="contact.html" class="font-label text-label-lg text-deep-midnight-navy py-1.5" data-design-text-token="label-lg">Contact</a>
+        <a href="contact.html" class="mt-gutter-xs inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg" data-design-text-token="label-lg">Enquire Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="bg-deep-midnight-navy text-on-deep-midnight-navy py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase text-soft-aqua" data-design-text-token="label-sm">About Pura Lifesciences</span>
+          <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-on-deep-midnight-navy text-balance" data-design-text-token="display-xl">
+            Connecting Medical Innovation with Better Healthcare.
+          </h1>
+          <p class="font-body text-body-lg text-on-deep-midnight-navy/85 text-pretty" data-design-text-token="body-lg">
+            Founded in July 2021, Pura Lifesciences is a dynamic and fast-growing medical technology company committed to enhancing patient care through advanced medical devices, surgical instruments and healthcare solutions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Overview & History -->
+    <section class="bg-pure-white py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6">
+          <img src="assets/images/clinical-specialists.png" alt="Clinical specialists reviewing medical equipment" class="w-full h-[380px] object-cover rounded-sm border border-light-outline-variant">
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase text-medical-teal" data-design-text-token="label-sm">Our Story &amp; Reach</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+            Serving Hospitals &amp; Armed Forces Medical Centres Across India.
+          </h2>
+          <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+            We serve a wide network of hospitals, clinics and healthcare professionals across Maharashtra and Madhya Pradesh, as well as Army hospitals in Maharashtra, West Bengal, Andhra Pradesh, Telangana and Karnataka.
+          </p>
+          <p class="font-body text-body-md text-deep-charcoal text-pretty" data-design-text-token="body-md">
+            With a clear vision to bridge the gap between global innovations and local healthcare needs, we have built strong partnerships with world-renowned medical brands, delivering reliable solutions backed by expert service and technical support.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Statement -->
+    <section class="bg-soft-mint py-section-lg border-y border-soft-aqua">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="max-w-4xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Mission Statement</span>
+          <blockquote class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy text-balance" data-design-text-token="headline-lg">
+            &#34;To provide comprehensive, high-quality, and technologically advanced medical and surgical products that support the clinical needs of healthcare professionals and improve patient outcomes.&#34;
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values & Why Choose Us -->
+    <section class="bg-cool-grey py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="max-w-2xl mb-section-sm flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase text-teal-action" data-design-text-token="label-sm">Core Values</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-midnight-navy" data-design-text-token="headline-lg">
+            Excellence in Every Connection. Confidence in Every Solution.
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Integrity</h3>
+            <p class="font-body text-body-md text-deep-charcoal" data-design-text-token="body-md">Transparent and ethical practices in every transaction.</p>
+          </article>
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Innovation</h3>
+            <p class="font-body text-body-md text-deep-charcoal" data-design-text-token="body-md">Delivering the latest and most effective medical technologies.</p>
+          </article>
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Service Excellence</h3>
+            <p class="font-body text-body-md text-deep-charcoal" data-design-text-token="body-md">Dedicated after-sales service and technical support.</p>
+          </article>
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Customer Focus</h3>
+            <p class="font-body text-body-md text-deep-charcoal" data-design-text-token="body-md">Building long-term partnerships with clients and stakeholders.</p>
+          </article>
+          <article class="bg-pure-white border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-deep-midnight-navy" data-design-text-token="title-lg">Reliability</h3>
+            <p class="font-body text-body-md text-deep-charcoal" data-design-text-token="body-md">Supplying approved, high-quality and clinically validated products.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Vision -->
+    <section class="bg-deep-midnight-navy text-on-deep-midnight-navy py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-lg max-w-3xl">
+        <span class="font-label text-label-sm uppercase text-soft-aqua" data-design-text-token="label-sm">Looking Ahead</span>
+        <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-on-deep-midnight-navy" data-design-text-token="display-lg">
+          Shaping the Future of Medical Technology.
+        </h2>
+        <p class="font-body text-body-lg text-on-deep-midnight-navy/85" data-design-text-token="body-lg">
+          With a strong foundation and an expanding product portfolio, Pura Lifesciences is poised to become a leading player in India&#39;s medical devices landscape.
+        </p>
+        <div>
+          <a href="contact.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-sm bg-medical-teal text-on-medical-teal font-label text-label-lg hover:bg-teal-action transition-colors" data-design-text-token="label-lg">Let&#39;s Build Better Healthcare Together</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-deep-midnight-navy text-on-deep-midnight-navy border-t border-pure-white/15 py-section-sm">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-sm text-on-deep-midnight-navy/70" data-design-text-token="body-sm">© 2026 Pura Lifesciences. All rights reserved.</p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="index.html" class="font-body text-body-sm text-on-deep-midnight-navy/70 hover:text-soft-aqua" data-design-text-token="body-sm">Home</a>
+        <a href="contact.html" class="font-body text-body-sm text-on-deep-midnight-navy/70 hover:text-soft-aqua" data-design-text-token="body-sm">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="assets/js/main.js" defer></script>
+</body></html>

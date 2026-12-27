@@ -1,0 +1,16 @@
+{
+  "name": "pura-lifesciences-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pura Lifesciences corporate website with compiled Tailwind CSS build pipeline and serverless enquiry endpoint.",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch",
+    "serve": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.9",
+    "tailwindcss": "^3.4.17"
+  }
+}
