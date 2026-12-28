@@ -186,6 +186,46 @@
   animation: valueSwapPop 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Smooth accordion / dropdown reveal for Surgical Instruments */
+.si-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.si-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.si-accordion-inner {
+  overflow: hidden;
+}
+
+.si-chevron {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[aria-expanded="true"] .si-chevron {
+  transform: rotate(180deg);
+}
+
+@keyframes siPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.si-popover-menu {
+  animation: siPopoverIn 190ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .liquid-bubble {
   animation: liquidBubbleRise 5.6s ease-in-out infinite;
   will-change: transform, opacity;
@@ -217,11 +257,16 @@
   .liquid-sheen-line,
   .wave-halo-active,
   .wave-value-pop,
-  .liquid-bubble {
+  .liquid-bubble,
+  .si-popover-menu {
     animation: none;
     opacity: 1;
     stroke-dashoffset: 0;
     transform: none;
+  }
+  .si-accordion-panel,
+  .si-chevron {
+    transition: none;
   }
   .liquid-sheen-line,
   .liquid-bubble {

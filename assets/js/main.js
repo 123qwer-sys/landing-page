@@ -14,7 +14,7 @@
   if (header && header.getAttribute('data-sticky-transition') === 'true') {
     function updateHeader() {
       if (window.scrollY > 40) {
-        header.classList.remove('bg-transparent', 'border-pure-white/10');
+        header.classList.remove('bg-transparent', 'border-transparent');
         header.classList.add('bg-pure-white', 'border-light-outline-variant', 'shadow-sm');
         if (headerLogo) headerLogo.setAttribute('src', 'assets/images/pura-logo-transparent-hd.webp');
         navLinks.forEach(function (el) {
@@ -31,7 +31,7 @@
           mobileBtn.classList.add('text-deep-midnight-navy', 'border-light-outline-variant');
         }
       } else {
-        header.classList.add('bg-transparent', 'border-pure-white/10');
+        header.classList.add('bg-transparent', 'border-transparent');
         header.classList.remove('bg-pure-white', 'border-light-outline-variant', 'shadow-sm');
         if (headerLogo) headerLogo.setAttribute('src', 'assets/images/pura-logo-light-text-hd.webp');
         navLinks.forEach(function (el) {
@@ -146,11 +146,11 @@
 
   waveContainers.forEach(function (container, chartIdx) {
     var W = 640;
-    var H = 316;
-    var padLeft = 92;
-    var padRight = 38;
-    var padTop = 46;
-    var padBottom = 50;
+    var H = 300;
+    var padLeft = 34;
+    var padRight = 34;
+    var padTop = 58;
+    var padBottom = 46;
     var plotW = W - padLeft - padRight;
     var plotH = H - padTop - padBottom;
     var maxVal = 110000000; // ₹11Cr ceiling gives crisp breathing room above ₹10Cr+
@@ -214,36 +214,26 @@
     defs.appendChild(clipPath);
     svg.appendChild(defs);
 
-    // Subtle horizontal gridlines + Y-axis labels
+    // Ultra-faint dashed horizontal gridlines (pure minimal — zero Y-axis text clutter)
     var gridTicks = [
-      { label: '₹0',    val: 0 },
-      { label: '₹2.5Cr', val: 25000000 },
-      { label: '₹5Cr',  val: 50000000 },
-      { label: '₹7.5Cr', val: 75000000 },
-      { label: '₹10Cr+', val: 100622344 }
+      { val: 0 },
+      { val: 25000000 },
+      { val: 50000000 },
+      { val: 75000000 },
+      { val: 100622344 }
     ];
     gridTicks.forEach(function (tick) {
       var gy = baselineY - (tick.val / maxVal) * plotH;
       svg.appendChild(svgEl('line', {
-        x1: padLeft - 14,
+        x1: padLeft,
         x2: W - padRight,
         y1: gy.toFixed(1),
         y2: gy.toFixed(1),
-        stroke: tick.val === 0 ? '#DCE4E7' : '#DCE4E7',
+        stroke: '#DCE4E7',
         'stroke-width': tick.val === 0 ? '1.5' : '1',
-        'stroke-dasharray': tick.val === 0 ? 'none' : '4 5'
+        'stroke-dasharray': tick.val === 0 ? 'none' : '4 6',
+        opacity: tick.val === 0 ? '1' : '0.7'
       }));
-      var t = svgEl('text', {
-        x: padLeft - 20,
-        y: (gy + 5).toFixed(1),
-        'text-anchor': 'end',
-        fill: '#4E6075',
-        'font-family': 'Inter, sans-serif',
-        'font-size': '14',
-        'font-weight': '500'
-      });
-      t.textContent = tick.label;
-      svg.appendChild(t);
     });
 
     // Smooth wave area + continuous flowing liquid layers clipped cleanly inside curve
@@ -357,7 +347,6 @@
     });
 
     var dotRefs = [];
-    var pillRefs = [];
     var activeIndex = pts.length - 1;
     var currentTravelLen = 0;
     var travelRafId = null;
@@ -389,12 +378,54 @@
     });
     travelerGroup.appendChild(travelerHalo);
     travelerGroup.appendChild(travelerDot);
+
+    // Sleek floating tooltip pill that glides directly above the traveling dot
+    var tipW = 84;
+    var tipH = 30;
+    var tipY = -48;
+    var tooltipGroup = svgEl('g', { style: 'pointer-events: none;' });
+    var tooltipRect = svgEl('rect', {
+      x: (-tipW / 2).toFixed(1),
+      y: tipY,
+      width: tipW,
+      height: tipH,
+      rx: '7',
+      fill: '#092B3C'
+    });
+    var tooltipArrow = svgEl('path', {
+      d: 'M -6 ' + (tipY + tipH - 1) + ' L 6 ' + (tipY + tipH - 1) + ' L 0 ' + (tipY + tipH + 6) + ' Z',
+      fill: '#092B3C'
+    });
+    var tooltipText = svgEl('text', {
+      x: '0',
+      y: (tipY + 19.5).toFixed(1),
+      'text-anchor': 'middle',
+      fill: '#FFFFFF',
+      'font-family': 'Inter, sans-serif',
+      'font-size': '13.5',
+      'font-weight': '600'
+    });
+    tooltipText.textContent = pts[activeIndex].display;
+    tooltipGroup.appendChild(tooltipRect);
+    tooltipGroup.appendChild(tooltipArrow);
+    tooltipGroup.appendChild(tooltipText);
+    travelerGroup.appendChild(tooltipGroup);
     svg.appendChild(travelerGroup);
+
+    function clampTooltipOffset(px) {
+      var half = tipW / 2 + 4;
+      if (px < half) return half - px;
+      if (px > W - half) return (W - half) - px;
+      return 0;
+    }
 
     function placeTravelingBead(len) {
       if (!totalPathLen) return;
       var p = waveLine.getPointAtLength(Math.max(0, Math.min(totalPathLen, len)));
       travelerGroup.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')');
+      var tx = clampTooltipOffset(p.x);
+      tooltipGroup.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',0)');
+      tooltipArrow.setAttribute('transform', 'translate(' + (-tx).toFixed(1) + ',0)');
       guideLine.setAttribute('x1', p.x.toFixed(1));
       guideLine.setAttribute('x2', p.x.toFixed(1));
       guideLine.setAttribute('y1', p.y.toFixed(1));
@@ -438,16 +469,13 @@
       travelRafId = requestAnimationFrame(step);
     }
 
-    // Two-line stacked pills prevent any text clipping on every screen size
-    var pillRow = document.createElement('div');
-    pillRow.className = 'grid grid-cols-2 sm:grid-cols-5 gap-2 pt-gutter-md border-t border-light-outline-variant';
-
     function setActivePoint(nextIdx, skipAnim) {
       var pt = pts[nextIdx];
       if (!pt) return;
       activeIndex = nextIdx;
 
       if (selectedLabel) selectedLabel.textContent = 'Financial Year ' + pt.year + ' Annual Sales Revenue';
+      tooltipText.textContent = pt.display;
       if (selectedValue) {
         if (selectedValue.textContent !== pt.display) {
           selectedValue.classList.remove('wave-value-pop');
@@ -459,6 +487,9 @@
 
       if (skipAnim) {
         travelerGroup.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ')');
+        var tx = clampTooltipOffset(pt.x);
+        tooltipGroup.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',0)');
+        tooltipArrow.setAttribute('transform', 'translate(' + (-tx).toFixed(1) + ',0)');
         guideLine.setAttribute('x1', pt.x.toFixed(1));
         guideLine.setAttribute('x2', pt.x.toFixed(1));
         guideLine.setAttribute('y1', pt.y.toFixed(1));
@@ -468,32 +499,13 @@
 
       dotRefs.forEach(function (ref, i) {
         var isActive = i === nextIdx;
-        ref.valLabel.setAttribute('fill', isActive ? '#075B60' : '#092B3C');
-        ref.valLabel.setAttribute('font-weight', isActive ? '700' : '600');
         ref.yearLabel.setAttribute('fill', isActive ? '#092B3C' : '#4E6075');
         ref.yearLabel.setAttribute('font-weight', isActive ? '700' : '500');
-      });
-
-      pillRefs.forEach(function (pill, i) {
-        var isActive = i === nextIdx;
-        var spanCls = (i === pillRefs.length - 1) ? ' col-span-2 sm:col-span-1' : '';
-        pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        var yrSpan = pill.querySelector('[data-pill-year]');
-        var valSpan = pill.querySelector('[data-pill-val]');
-        if (isActive) {
-          pill.className = 'flex flex-col items-center justify-center px-2 py-2 rounded-sm bg-soft-mint border border-medical-teal shadow-sm tabular-nums transition-colors duration-state-change' + spanCls;
-          if (yrSpan) yrSpan.className = 'font-label text-[11px] leading-tight text-deep-midnight-navy';
-          if (valSpan) valSpan.className = 'font-title text-xs leading-tight font-semibold text-teal-action';
-        } else {
-          pill.className = 'flex flex-col items-center justify-center px-2 py-2 rounded-sm bg-pure-white border border-light-outline-variant hover:border-medical-teal hover:bg-soft-mint/35 tabular-nums transition-colors duration-state-change' + spanCls;
-          if (yrSpan) yrSpan.className = 'font-label text-[11px] leading-tight text-muted-slate';
-          if (valSpan) valSpan.className = 'font-title text-xs leading-tight font-semibold text-deep-midnight-navy';
-        }
       });
     }
 
     pts.forEach(function (pt, idx) {
-      var group = svgEl('g', { style: 'cursor: pointer;' });
+      var group = svgEl('g', { style: 'cursor: pointer; outline: none;', tabindex: '0', role: 'button', 'aria-label': 'FY ' + pt.year + ': ' + pt.display });
 
       var dot = svgEl('circle', {
         cx: pt.x.toFixed(1),
@@ -503,17 +515,6 @@
         stroke: '#087F82',
         'stroke-width': '2'
       });
-
-      var valLabel = svgEl('text', {
-        x: pt.x.toFixed(1),
-        y: (pt.y - 20).toFixed(1),
-        'text-anchor': idx === 0 ? 'start' : (idx === pts.length - 1 ? 'end' : 'middle'),
-        fill: '#092B3C',
-        'font-family': 'Inter, sans-serif',
-        'font-size': '15.5',
-        'font-weight': '600'
-      });
-      valLabel.textContent = pt.display;
 
       var yearLabel = svgEl('text', {
         x: pt.x.toFixed(1),
@@ -536,39 +537,19 @@
       });
 
       staticPointsLayer.appendChild(dot);
-      group.appendChild(valLabel);
       group.appendChild(yearLabel);
       group.appendChild(hitArea);
       svg.appendChild(group);
 
-      dotRefs.push({ dot: dot, valLabel: valLabel, yearLabel: yearLabel });
+      dotRefs.push({ dot: dot, yearLabel: yearLabel });
 
-      ['mouseenter', 'click'].forEach(function (evt) {
+      ['mouseenter', 'focus', 'click'].forEach(function (evt) {
         group.addEventListener(evt, function () { setActivePoint(idx, false); });
       });
-
-      // Accessible two-line pill button (never clips on any screen size)
-      var pill = document.createElement('button');
-      pill.type = 'button';
-      pill.setAttribute('aria-pressed', 'false');
-      var yrEl = document.createElement('span');
-      yrEl.setAttribute('data-pill-year', '');
-      yrEl.textContent = pt.year;
-      var valEl = document.createElement('span');
-      valEl.setAttribute('data-pill-val', '');
-      valEl.textContent = pt.display;
-      pill.appendChild(yrEl);
-      pill.appendChild(valEl);
-      ['mouseenter', 'focus', 'click'].forEach(function (evt) {
-        pill.addEventListener(evt, function () { setActivePoint(idx, false); });
-      });
-      pillRow.appendChild(pill);
-      pillRefs.push(pill);
     });
 
     container.innerHTML = '';
     container.appendChild(svg);
-    container.appendChild(pillRow);
 
     // Highlight latest year (FY 2025–26 · ₹10Cr+) immediately on initial paint
     setActivePoint(pts.length - 1, true);
@@ -664,35 +645,48 @@
           'High-quality instruments and devices designed to support surgical precision.',
           'From everyday theatre consumables and surgical disposables to precision Indian surgical instruments, we help hospitals maintain consistent operating room readiness.'
         ],
-        tags: ['RF Surgicals', 'R.K. Lifesciences — Disposables', 'Theatre Readiness']
+        tags: ['RF Surgicals', 'Surgical Disposables', 'Theatre Readiness']
       },
       'intensive-care': {
         paragraphs: [
           'Critical care devices supporting life-saving interventions.',
           'Reliable diagnostic instrumentation—including Activated Clotting Time (ACT) testing—and perioperative patient warming systems engineered to assist intensive care teams in high-acuity environments.'
         ],
-        tags: ['Life Diagnostica — ACT Machine', 'R.K. Lifesciences — Patient Warmer', 'Critical Care']
+        tags: ['ACT Diagnostics', 'Patient Warming', 'Critical Care']
       },
       'surgical-instruments': {
         paragraphs: [
-          'Precision medical instruments from global healthcare manufacturers.',
-          'Curated surgical instrument portfolios serving multi-specialty hospitals, clinics, and defence medical establishments with strict quality traceability and timely regional supply.'
+          'Precision medical instruments from global healthcare manufacturers across five specialized categories:'
+        ],
+        list: [
+          'Cardiac Surgical Instruments',
+          'Orthopaedics Instruments',
+          'MICS Instruments',
+          'Neuro and Urology Instruments',
+          'General Surgery Instruments'
         ],
         tags: ['RF Surgicals — Indian Instruments', 'Quality Traceability', 'Hospital Supply']
+      },
+      'surgical-instruments-repair': {
+        paragraphs: [
+          'Professional repair, servicing, and maintenance support for surgical instruments.',
+          'Helping hospitals, clinics, and operating theatres restore instrument accuracy, preserve quality performance, and extend the working life of critical surgical sets.'
+        ],
+        tags: ['Instrument Repair', 'Preventive Servicing', 'Maintenance Support']
       },
       'anaesthesia': {
         paragraphs: [
           'Equipment supporting safe and effective anaesthetic management.',
           'Essential perioperative solutions, disposables, and warming systems helping anaesthesia departments maintain patient stability and smooth theatre workflows.'
         ],
-        tags: ['R.K. Lifesciences', 'Perioperative Care', 'Patient Warming']
+        tags: ['Anaesthetic Systems', 'Perioperative Care', 'Patient Warming']
       },
-      'orthopaedics': {
+      'refurbished-equipments': {
         paragraphs: [
-          'Trauma and joint replacement instruments and solutions.',
-          'Supporting orthopaedic surgeons and hospital procurement teams with dependable trauma care and joint replacement instrumentation across our regional service network.'
+          'Quality-checked refurbished medical equipment solutions for hospitals and healthcare centres.',
+          'Reliable, cost-effective pre-owned clinical equipment options supporting multi-specialty facilities and procurement teams seeking dependable value.'
         ],
-        tags: ['Trauma Solutions', 'Joint Replacement', 'Regional Support']
+        tags: ['Refurbished Equipments', 'Quality Checked', 'Cost-Effective Care']
       }
     };
 
@@ -724,13 +718,30 @@
           p.textContent = text;
           modalDesc.appendChild(p);
         });
+        if (detail && detail.list && detail.list.length) {
+          var ol = document.createElement('ol');
+          ol.className = 'flex flex-col gap-2';
+          detail.list.forEach(function (entry, i) {
+            var li = document.createElement('li');
+            li.className = 'flex items-center gap-3 bg-soft-mint/55 border border-soft-aqua/75 rounded-sm px-4 py-2.5 min-h-[44px] font-body text-body-sm font-medium text-deep-midnight-navy';
+            var num = document.createElement('span');
+            num.className = 'font-label text-label-sm font-semibold text-teal-action tabular-nums w-5 shrink-0';
+            num.textContent = (i + 1) + ')';
+            var txt = document.createElement('span');
+            txt.textContent = entry;
+            li.appendChild(num);
+            li.appendChild(txt);
+            ol.appendChild(li);
+          });
+          modalDesc.appendChild(ol);
+        }
       }
       if (modalHighlights) {
         modalHighlights.innerHTML = '';
         var tags = detail && detail.tags ? detail.tags : [];
         tags.forEach(function (tag) {
           var chip = document.createElement('span');
-          chip.className = 'inline-flex items-center px-2.5 py-1 rounded-xs bg-soft-mint text-deep-midnight-navy font-label text-label-sm';
+          chip.className = 'inline-flex items-center px-3 py-1.5 rounded-sm bg-soft-mint text-deep-midnight-navy font-label text-xs font-semibold whitespace-nowrap';
           chip.textContent = tag;
           modalHighlights.appendChild(chip);
         });
@@ -767,5 +778,24 @@
         closeSpecialtyModal();
       }
     });
+  }
+
+  // Interactive Accordion Dropdown for "06. Surgical Instruments" — Products page
+  var siPageToggle = document.getElementById('si-page-toggle');
+  var siPagePanel = document.getElementById('si-page-panel');
+  if (siPageToggle && siPagePanel) {
+    function setSiPageOpen(open) {
+      siPageToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      siPagePanel.setAttribute('data-open', open ? 'true' : 'false');
+      siPagePanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    siPageToggle.addEventListener('click', function () {
+      var isOpen = siPagePanel.getAttribute('data-open') === 'true';
+      setSiPageOpen(!isOpen);
+    });
+    // Auto-open if user navigates directly to specializations.html#surgical-instruments
+    if (window.location.hash === '#surgical-instruments') {
+      setSiPageOpen(true);
+    }
   }
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Specializations — Pura Lifesciences</title>
+  <title>Our Products — Pura Lifesciences</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="assets/js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -16,12 +16,12 @@
   <main>
     <section class="bg-deep-midnight-navy text-on-deep-midnight-navy py-section-lg">
       <div class="max-w-[1280px] mx-auto px-gutter-lg lg:px-page-margin max-w-3xl flex flex-col gap-gutter-md">
-        <span class="font-label text-label-sm uppercase text-soft-aqua">Product Portfolio &amp; Specializations</span>
+        <span class="font-label text-label-sm uppercase text-soft-aqua">Our Products &amp; Specializations</span>
         <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-on-deep-midnight-navy text-balance">
           Comprehensive Solutions Across Critical Medical Specialties.
         </h1>
         <p class="font-body text-body-lg text-on-deep-midnight-navy/85 text-pretty">
-          Delivering advanced medical devices, surgical instruments and clinical solutions across eight core medical disciplines.
+          Delivering advanced medical devices, surgical instruments, repair services and refurbished equipment solutions across nine core categories.
         </p>
       </div>
     </section>
@@ -98,24 +98,81 @@
           </div>
         </article>
 
-        <!-- 06 -->
-        <article id="surgical-instruments" class="border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center bg-pure-white">
+        <!-- 06 (Interactive Accordion Dropdown) -->
+        <article id="surgical-instruments" class="border border-light-outline-variant rounded-sm p-gutter-xl bg-pure-white transition-colors hover:border-medical-teal/70">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+            <div class="lg:col-span-2">
+              <span class="font-display text-display-lg text-medical-teal tabular-nums">06</span>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+              <button type="button"
+                      id="si-page-toggle"
+                      aria-expanded="false"
+                      aria-controls="si-page-panel"
+                      class="w-full text-left flex items-center justify-between gap-gutter-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-medical-teal group">
+                <span class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-md text-deep-midnight-navy group-hover:text-medical-teal transition-colors">Surgical Instruments</span>
+                  <span class="font-body text-body-md text-deep-charcoal">Precision medical instruments from global healthcare manufacturers — click to view 5 specialized categories.</span>
+                </span>
+                <span class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-sm bg-soft-mint border border-soft-aqua/80 text-deep-midnight-navy">
+                  <span class="material-symbols-outlined si-chevron text-title-lg" aria-hidden="true">expand_more</span>
+                </span>
+              </button>
+            </div>
+            <div class="lg:col-span-3 lg:text-right">
+              <a href="contact.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-sm bg-deep-midnight-navy text-on-deep-midnight-navy font-label text-label-lg hover:bg-medical-teal transition-colors">Request Portfolio</a>
+            </div>
+          </div>
+
+          <div id="si-page-panel" class="si-accordion-panel" data-open="false" aria-hidden="true">
+            <div class="si-accordion-inner">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg pt-gutter-lg mt-gutter-lg border-t border-light-outline-variant">
+                <div class="hidden lg:block lg:col-span-2"></div>
+                <ol class="lg:col-span-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 font-body text-body-sm font-medium text-deep-midnight-navy">
+                  <li class="flex items-center gap-2.5 min-h-[44px] bg-soft-mint/55 border border-soft-aqua/75 rounded-sm px-4 py-2.5">
+                    <span class="font-label text-label-sm font-semibold text-teal-action tabular-nums w-5 shrink-0">1)</span>
+                    <span>Cardiac Surgical Instruments</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 min-h-[44px] bg-soft-mint/55 border border-soft-aqua/75 rounded-sm px-4 py-2.5">
+                    <span class="font-label text-label-sm font-semibold text-teal-action tabular-nums w-5 shrink-0">2)</span>
+                    <span>Orthopaedics Instruments</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 min-h-[44px] bg-soft-mint/55 border border-soft-aqua/75 rounded-sm px-4 py-2.5">
+                    <span class="font-label text-label-sm font-semibold text-teal-action tabular-nums w-5 shrink-0">3)</span>
+                    <span>MICS Instruments</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 min-h-[44px] bg-soft-mint/55 border border-soft-aqua/75 rounded-sm px-4 py-2.5">
+                    <span class="font-label text-label-sm font-semibold text-teal-action tabular-nums w-5 shrink-0">4)</span>
+                    <span>Neuro and Urology Instruments</span>
+                  </li>
+                  <li class="flex items-center gap-2.5 min-h-[44px] bg-soft-mint/55 border border-soft-aqua/75 rounded-sm px-4 py-2.5 sm:col-span-2">
+                    <span class="font-label text-label-sm font-semibold text-teal-action tabular-nums w-5 shrink-0">5)</span>
+                    <span>General Surgery Instruments</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article id="surgical-instruments-repair" class="border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center bg-cool-grey">
           <div class="lg:col-span-2">
-            <span class="font-display text-display-lg text-medical-teal tabular-nums">06</span>
+            <span class="font-display text-display-lg text-medical-teal tabular-nums">07</span>
           </div>
           <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
-            <h2 class="font-headline text-headline-md text-deep-midnight-navy">Surgical Instruments</h2>
-            <p class="font-body text-body-md text-deep-charcoal">Precision medical instruments from global healthcare manufacturers.</p>
+            <h2 class="font-headline text-headline-md text-deep-midnight-navy">Surgical Instruments Repair and Service</h2>
+            <p class="font-body text-body-md text-deep-charcoal">Professional repair, servicing, and maintenance support for surgical instruments to preserve precision and extend operational life.</p>
           </div>
           <div class="lg:col-span-3 lg:text-right">
             <a href="contact.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-sm bg-deep-midnight-navy text-on-deep-midnight-navy font-label text-label-lg hover:bg-medical-teal transition-colors">Request Portfolio</a>
           </div>
         </article>
 
-        <!-- 07 -->
-        <article id="anaesthesia" class="border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center bg-cool-grey">
+        <!-- 08 -->
+        <article id="anaesthesia" class="border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center bg-pure-white">
           <div class="lg:col-span-2">
-            <span class="font-display text-display-lg text-medical-teal tabular-nums">07</span>
+            <span class="font-display text-display-lg text-medical-teal tabular-nums">08</span>
           </div>
           <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
             <h2 class="font-headline text-headline-md text-deep-midnight-navy">Anaesthesia</h2>
@@ -126,14 +183,14 @@
           </div>
         </article>
 
-        <!-- 08 -->
-        <article id="orthopaedics" class="border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center bg-pure-white">
+        <!-- 09 -->
+        <article id="refurbished-equipments" class="border border-light-outline-variant rounded-sm p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center bg-cool-grey">
           <div class="lg:col-span-2">
-            <span class="font-display text-display-lg text-medical-teal tabular-nums">08</span>
+            <span class="font-display text-display-lg text-medical-teal tabular-nums">09</span>
           </div>
           <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
-            <h2 class="font-headline text-headline-md text-deep-midnight-navy">Orthopaedics</h2>
-            <p class="font-body text-body-md text-deep-charcoal">Trauma and joint replacement instruments and solutions.</p>
+            <h2 class="font-headline text-headline-md text-deep-midnight-navy">Refurbished Equipments</h2>
+            <p class="font-body text-body-md text-deep-charcoal">Quality-checked refurbished medical equipment solutions supporting reliable, cost-effective care for hospitals and healthcare centres.</p>
           </div>
           <div class="lg:col-span-3 lg:text-right">
             <a href="contact.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-sm bg-deep-midnight-navy text-on-deep-midnight-navy font-label text-label-lg hover:bg-medical-teal transition-colors">Request Portfolio</a>

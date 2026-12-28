@@ -7,18 +7,18 @@
   var NAV_ITEMS = [
     { href: 'index.html',           label: 'Home' },
     { href: 'about.html',           label: 'About Us' },
-    { href: 'specializations.html', label: 'Our Products' },
-    { href: 'partners.html',        label: 'Our Partners' },
-    { href: 'growth.html',          label: 'Our Growth' },
+    { href: 'specializations.html', label: 'Products' },
+    { href: 'partners.html',        label: 'Partners' },
+    { href: 'growth.html',          label: 'Growth' },
     { href: 'compliance.html',      label: 'Compliance' },
     { href: 'contact.html',         label: 'Contact' }
   ];
 
   var FOOTER_LINKS = [
     { href: 'about.html',           label: 'About Us' },
-    { href: 'specializations.html', label: 'Our Products' },
-    { href: 'partners.html',        label: 'Our Partners' },
-    { href: 'growth.html',          label: 'Our Growth' },
+    { href: 'specializations.html', label: 'Products' },
+    { href: 'partners.html',        label: 'Partners' },
+    { href: 'growth.html',          label: 'Growth' },
     { href: 'compliance.html',      label: 'Compliance' }
   ];
 
@@ -30,7 +30,7 @@
 
   function buildHeader(isHeroOverlay, currentPage) {
     var headerCls = isHeroOverlay
-      ? 'fixed top-0 inset-x-0 z-50 transition-colors duration-state-change ease-state-change bg-transparent border-b border-pure-white/10'
+      ? 'fixed top-0 inset-x-0 z-50 transition-colors duration-state-change ease-state-change bg-transparent border-b border-transparent'
       : 'sticky top-0 z-50 bg-pure-white border-b border-light-outline-variant shadow-sm';
 
     var headerAttrs = isHeroOverlay
