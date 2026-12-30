@@ -5,8 +5,10 @@ module.exports = {
   ...sharedConfig,
   content: [
     './*.html',
+    './admin/**/*.html',
     './components/*.html',
     './assets/js/*.js',
+    './admin/js/*.js',
   ],
   plugins: [
     require('@tailwindcss/forms'),

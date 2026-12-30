@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Console — Pura Lifesciences</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="bg-cool-grey text-deep-charcoal font-body antialiased min-h-screen">
+
+  <!-- AUTH GATE (Demo Preview Mode — swap to Supabase Auth in store.js/app.js for live production) -->
+  <div id="admin-auth" class="min-h-screen flex items-center justify-center p-4 bg-deep-midnight-navy">
+    <div class="w-full max-w-md bg-pure-white rounded-md border border-light-outline-variant shadow-xl overflow-hidden">
+      <div class="bg-deep-midnight-navy px-7 pt-7 pb-6 border-b-4 border-medical-teal flex items-center gap-4">
+        <img src="../assets/images/pura-logo-light-text-hd.webp" width="52" height="48" alt="Pura Lifesciences" class="h-12 w-auto object-contain shrink-0">
+        <div>
+          <h1 class="font-headline text-title-lg text-pure-white font-semibold">Admin Console</h1>
+          <p class="font-body text-body-sm text-soft-aqua">Pura Lifesciences Management</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" class="p-7 flex flex-col gap-4">
+        <div class="p-3 rounded-sm bg-soft-mint border border-soft-aqua text-body-sm text-deep-midnight-navy">
+          <strong>Local Preview Mode:</strong> Uses browser <code>localStorage</code> until Supabase Auth &amp; Postgres are connected.
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm uppercase text-muted-slate">Admin Email</span>
+          <input id="login-email" type="email" required value="admin@puralifesciences.in" class="w-full px-3.5 py-2.5 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm uppercase text-muted-slate">Access Passphrase (Demo)</span>
+          <input id="login-password" type="password" required placeholder="Enter any 6+ chars in demo mode" value="pura-demo" class="w-full px-3.5 py-2.5 rounded-sm border border-light-outline bg-pure-white font-body text-body-md text-deep-charcoal focus:border-medical-teal focus:ring-1 focus:ring-medical-teal">
+        </label>
+
+        <button type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-medical-teal text-pure-white font-label text-label-lg hover:bg-teal-action transition-colors">
+          <span>Enter Admin Console</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <div class="pt-2 text-center">
+          <a href="../index.html" class="font-label text-label-sm text-teal-action hover:underline">← Back to Website</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN SHELL -->
+  <div id="admin-shell" hidden class="min-h-screen flex bg-cool-grey">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-deep-midnight-navy/50 z-30 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="admin-sidebar fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 bg-deep-midnight-navy text-on-deep-midnight-navy flex flex-col border-r border-pure-white/10">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-pure-white/10">
+        <a href="../index.html" class="flex items-center gap-3 min-w-0">
+          <img src="../assets/images/pura-logo-light-text-hd.webp" width="38" height="35" alt="Pura Lifesciences" class="h-9 w-auto object-contain shrink-0">
+          <div class="leading-tight truncate">
+            <span class="block font-headline text-body-md font-semibold text-pure-white truncate">Pura Admin</span>
+            <span class="block font-label text-[11px] uppercase text-soft-aqua">Control Panel</span>
+          </div>
+        </a>
+        <button id="sidebar-close" type="button" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm text-soft-aqua hover:bg-pure-white/10">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Admin Navigation" class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <button type="button" data-route="dashboard" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-route="enquiries" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+          <span class="flex-1 text-left">Enquiries</span>
+          <span id="nav-unread-badge" class="admin-badge hidden">0</span>
+        </button>
+        <button type="button" data-route="products" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">medical_services</span>
+          <span>Products (01–09)</span>
+        </button>
+        <button type="button" data-route="partners" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+          <span>Partners</span>
+        </button>
+        <button type="button" data-route="growth" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          <span>Growth &amp; Revenue</span>
+        </button>
+        <button type="button" data-route="offices" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+          <span>Offices &amp; Compliance</span>
+        </button>
+        <button type="button" data-route="content" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+          <span>Website Copy</span>
+        </button>
+        <button type="button" data-route="settings" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span>Site &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="p-3 border-t border-pure-white/10 flex flex-col gap-1.5">
+        <button id="btn-export-json" type="button" class="admin-nav-btn text-soft-aqua">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span>Export JSON Backup</span>
+        </button>
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="admin-nav-btn">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span>View Live Website</span>
+        </a>
+        <button id="btn-logout" type="button" class="admin-nav-btn text-red-200 hover:text-pure-white">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 h-16 bg-pure-white border-b border-light-outline-variant px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="sidebar-open" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline-variant text-deep-midnight-navy">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h2 id="page-heading" class="font-headline text-title-lg font-semibold text-deep-midnight-navy truncate">Overview</h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-soft-mint border border-soft-aqua font-label text-[11px] uppercase text-teal-action">
+            <span class="w-1.5 h-1.5 rounded-full bg-medical-teal"></span>
+            Demo Store
+          </span>
+          <span id="admin-user-pill" class="hidden md:inline font-body text-body-sm text-muted-slate">admin@puralifesciences.in</span>
+        </div>
+      </header>
+
+      <main id="admin-content" class="flex-1 p-4 sm:p-6 max-w-[1320px] w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Root -->
+  <div id="admin-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="admin-modal-backdrop" class="absolute inset-0 bg-deep-midnight-navy/55 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-xl bg-pure-white rounded-md border border-light-outline-variant shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-4">
+        <h3 id="admin-modal-title" class="font-headline text-title-lg font-semibold text-deep-midnight-navy">Edit Item</h3>
+        <button id="admin-modal-close" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline-variant text-deep-midnight-navy hover:border-medical-teal">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="admin-modal-body" class="p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast Root -->
+  <div id="admin-toast-root" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views-core.js"></script>
+  <script src="js/views-catalog.js"></script>
+  <script src="js/views-site.js"></script>
+  <script src="js/views-content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

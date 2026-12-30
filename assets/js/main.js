@@ -3,6 +3,10 @@
   if (typeof window.renderSiteLayout === 'function') {
     window.renderSiteLayout();
   }
+  // Hydrate all [data-cms] placeholders & dynamic grids from Admin Store (if edited)
+  if (window.PuraCMS && typeof window.PuraCMS.sync === 'function') {
+    window.PuraCMS.sync();
+  }
 
   var header = document.getElementById('site-header');
   var headerLogo = document.getElementById('site-header-logo');
@@ -77,7 +81,7 @@
 
   // Shared 5-year revenue data (single source of truth for BOTH index.html & growth.html)
   // Rounded-down "+" display figures keep values truthful while hiding exact rupees.
-  var revenueData = [
+  var revenueData = (window.PuraCMS && window.PuraCMS.getRevenueData && window.PuraCMS.getRevenueData()) || [
     { year: '2021–22', value: 5047439,   display: '₹50L+',   highlight: false },
     { year: '2022–23', value: 46598658,  display: '₹4.6Cr+', highlight: false },
     { year: '2023–24', value: 54704950,  display: '₹5.4Cr+', highlight: false },
@@ -577,14 +581,24 @@
         feedback.removeAttribute('hidden');
       }
 
+      // Save every submission into the Admin Enquiries Inbox store immediately
+      if (window.PuraCMS && typeof window.PuraCMS.recordEnquiry === 'function') {
+        window.PuraCMS.recordEnquiry(payload);
+      }
+
       var isStaticFile = window.location.protocol === 'file:';
       if (!endpoint || isStaticFile) {
-        showFeedback('Thank you — your enquiry has been recorded locally (configure data-endpoint="/api/enquiry" on a live host to deliver messages).', false);
+        showFeedback('Thank you — your enquiry has been saved to the Admin Enquiries Inbox (configure RESEND_API_KEY on Vercel to also email it live).', false);
         form.reset();
         return;
       }
 
-      if (submitBtn) submitBtn.disabled = true;
+      var originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('is-submitting');
+        submitBtn.innerHTML = '<span>Sending...</span>';
+      }
       fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -599,7 +613,11 @@
           showFeedback('Unable to send right now. Please email puralifesciences@gmail.com directly.', true);
         })
         .finally(function () {
-          if (submitBtn) submitBtn.disabled = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('is-submitting');
+            submitBtn.innerHTML = originalBtnHtml;
+          }
         });
     });
   }
@@ -691,6 +709,9 @@
     };
 
     function openSpecialtyModal(card) {
+      if (window.PuraCMS && typeof window.PuraCMS.getSpecialtyDetails === 'function') {
+        specialtyDetails = window.PuraCMS.getSpecialtyDetails(specialtyDetails);
+      }
       var id = card.getAttribute('data-specialty-id');
       var detail = specialtyDetails[id];
       var numEl = card.querySelector('.tabular-nums');
@@ -797,5 +818,104 @@
     if (window.location.hash === '#surgical-instruments') {
       setSiPageOpen(true);
     }
+  }
+
+  // Global tactile press & ripple feedback for buttons, CTA links, and interactive cards
+  var PRESS_SELECTOR = [
+    'button',
+    'a.rounded-sm[class*="bg-medical-teal"]',
+    'a.rounded-sm[class*="bg-pure-white"]',
+    'a.rounded-sm[class*="border-pure-white"]',
+    'a.rounded-sm[class*="bg-deep-midnight-navy"]',
+    '[data-specialty-id]'
+  ].join(',');
+
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function triggerPressPulse(el, clientX, clientY) {
+    if (!el || el.disabled) return;
+    el.classList.add('is-pressed');
+    window.clearTimeout(el._pressTimer);
+    el._pressTimer = window.setTimeout(function () {
+      el.classList.remove('is-pressed');
+    }, 150);
+
+    if (prefersReducedMotion) return;
+
+    var rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var size = Math.max(rect.width, rect.height) * 0.85;
+    var x = (typeof clientX === 'number' ? clientX - rect.left : rect.width / 2) - size / 2;
+    var y = (typeof clientY === 'number' ? clientY - rect.top : rect.height / 2) - size / 2;
+
+    var cls = el.className || '';
+    var isSolidDark =
+      cls.indexOf('bg-medical-teal') !== -1 ||
+      cls.indexOf('bg-deep-midnight-navy') !== -1 ||
+      (el.id === 'mobile-menu-btn' && cls.indexOf('text-on-deep-midnight-navy') !== -1) ||
+      cls.indexOf('border-pure-white') !== -1;
+
+    var ripple = document.createElement('span');
+    ripple.className = isSolidDark ? 'btn-ripple' : 'btn-ripple btn-ripple--dark';
+    ripple.setAttribute('aria-hidden', 'true');
+    ripple.style.width = size + 'px';
+    ripple.style.height = size + 'px';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    el.appendChild(ripple);
+    window.setTimeout(function () {
+      if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+    }, 500);
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    var target = e.target.closest ? e.target.closest(PRESS_SELECTOR) : null;
+    if (target) triggerPressPulse(target, e.clientX, e.clientY);
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var target = e.target.closest ? e.target.closest(PRESS_SELECTOR) : null;
+    if (target) triggerPressPulse(target);
+  });
+
+  // Embedded Office Map switcher on Contact page
+  var mapFrame = document.getElementById('office-map-frame');
+  var mapLabel = document.getElementById('office-map-label');
+  var mapButtons = document.querySelectorAll('[data-map-office]');
+  if (mapFrame && mapButtons.length) {
+    var OFFICE_MAPS = {
+      pune: {
+        label: 'Pune — Head Office (Kothrud)',
+        src: 'https://maps.google.com/maps?q=Pragati%20Industrial%20Complex%20Kothrud%20Pune%20411029&t=&z=15&ie=UTF8&iwloc=&output=embed'
+      },
+      nagpur: {
+        label: 'Nagpur — Branch Office (Sitabuldi)',
+        src: 'https://maps.google.com/maps?q=Shivare%20Bhavan%20Sitabuldi%20Nagpur%20440012&t=&z=15&ie=UTF8&iwloc=&output=embed'
+      },
+      indore: {
+        label: 'Indore — Branch Office (Telephone Nagar)',
+        src: 'https://maps.google.com/maps?q=Bahumanjila%20Bhavan%20Telephone%20Nagar%20Indore%20452016&t=&z=15&ie=UTF8&iwloc=&output=embed'
+      }
+    };
+    mapButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-map-office');
+        var data = OFFICE_MAPS[key];
+        if (!data) return;
+        if (mapFrame.getAttribute('src') !== data.src) {
+          mapFrame.setAttribute('src', data.src);
+        }
+        if (mapLabel) mapLabel.textContent = data.label;
+        mapButtons.forEach(function (b) {
+          var active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'px-3.5 py-2 rounded-sm font-label text-label-sm bg-medical-teal text-on-medical-teal transition-colors'
+            : 'px-3.5 py-2 rounded-sm font-label text-label-sm bg-cool-grey border border-light-outline-variant text-deep-midnight-navy hover:border-medical-teal transition-colors';
+        });
+      });
+    });
   }
 })();
